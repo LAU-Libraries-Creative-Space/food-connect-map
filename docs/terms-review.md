@@ -1,3 +1,5 @@
 # Terms review
 
-The five supplied sections and the directory notice are implemented verbatim from Terms.docx. The document’s discussion points are not included as public terms. Its recommendation for LAU legal-office review remains an institutional review action; no claim of legal approval is made.
+The Terms page uses sections 1–4 of the December 7, 2026 review document. The document’s separate directory notice appears above the NGO directory.
+
+Section 2 contains the direction to connect with the receiving NGO. Section 3 explains NGO independence and responsibility. The home page link for listing requests goes directly to the last paragraph of section 4.
