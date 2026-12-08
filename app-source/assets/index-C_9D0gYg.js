@@ -10291,7 +10291,7 @@ function Be() {
       }), (0, j.jsx)(`strong`, {
         children: `Mr. Hani Salem`
       }), (0, j.jsxs)(`p`, {
-        children: [`Lead Library Technologies & Innovation Manager`, (0, j.jsx)(`br`, {}), `University Libraries`]
+        children: [`Lead Library Technologies & Innovation Manager`, (0, j.jsx)(`br`, {}), `University Librarian`]
       })]
     }), (0, j.jsxs)(`section`, {
       children: [(0, j.jsx)(`h3`, {
