@@ -10241,27 +10241,27 @@ function Be() {
       className: `credits-kicker`,
       children: `UNIVERSITY LIBRARIES · CREATIVE SPACE`
     }), (0, j.jsxs)(`h2`, {
-      children: [`LAURA `, (0, j.jsx)(`em`, {
-        children: `Food Donation`
+      children: [`Food `, (0, j.jsx)(`em`, {
+        children: `Connect`
       })]
     }), (0, j.jsx)(`p`, {
       className: `credits-intro`,
-      children: `An informational directory of independent NGOs in Lebanon.`
+      children: `Share more. Waste less.`
     }), (0, j.jsxs)(`section`, {
       children: [(0, j.jsx)(`h3`, {
         children: `Initiated in Collaboration With`
       }), (0, j.jsx)(`strong`, {
-        children: `Assistant Professor Rana Rizk`
-      }), (0, j.jsx)(`p`, {
-        children: `Department of Nutrition and Food Science.`
+        children: `Dr. Rana Rizk`
+      }), (0, j.jsxs)(`p`, {
+        children: [`Assistant Professor of Nutrition`, (0, j.jsx)(`br`, {}), `Department of Nutrition and Food Science`]
       })]
     }), (0, j.jsxs)(`section`, {
       children: [(0, j.jsx)(`h3`, {
         children: `In Collaboration With`
       }), (0, j.jsx)(`strong`, {
         children: `Professor Hussein F. Hassan`
-      }), (0, j.jsxs)(`p`, {
-        children: [`Professor of Food Science and Technology`, (0, j.jsx)(`br`, {}), `Department of Nutrition and Food Science`]
+      }), (0, j.jsx)(`p`, {
+        children: `Department of Nutrition and Food Science`
       }), (0, j.jsx)(`a`, {
         className: `source-link`,
         href: `https://soas.lau.edu.lb/about/people/hussein-hassan.php`,
@@ -10273,17 +10273,17 @@ function Be() {
       children: [(0, j.jsx)(`h3`, {
         children: `Application Design, Development & Implementation`
       }), (0, j.jsx)(`strong`, {
-        children: `Mohammad Al Touka`
+        children: `Mr. Mohammad Al Touka`
       }), (0, j.jsxs)(`p`, {
-        children: [`Creative Space Lab Assistant`, (0, j.jsx)(`br`, {}), `School of Arts and Sciences — Computer Science Major`]
+        children: [`Creative Space Lab Assistant`, (0, j.jsx)(`br`, {}), `Department of Computer Science and Mathematics`]
       })]
     }), (0, j.jsxs)(`section`, {
       children: [(0, j.jsx)(`h3`, {
         children: `Concept Design, Creative Direction & Workflow Development`
       }), (0, j.jsx)(`strong`, {
         children: `Mr. Saad Salloum`
-      }), (0, j.jsx)(`p`, {
-        children: `Lead Creative Space Supervisor`
+      }), (0, j.jsxs)(`p`, {
+        children: [`Lead Creative Space Supervisor`, (0, j.jsx)(`br`, {}), `University Libraries`]
       })]
     }), (0, j.jsxs)(`section`, {
       children: [(0, j.jsx)(`h3`, {
@@ -10297,7 +10297,7 @@ function Be() {
       children: [(0, j.jsx)(`h3`, {
         children: `With Appreciation for the Institutional Support of`
       }), (0, j.jsx)(`strong`, {
-        children: `Dr. Jordan Srour`
+        children: `Professor Jordan Srour`
       }), (0, j.jsx)(`p`, {
         children: `Professor and Assistant Provost of Educational Resources and Innovation`
       })]
@@ -10383,80 +10383,6 @@ function Ze(e) {
   let t = (e.contact || ``).match(/(\d{2}[ -]?\d{3}[ -]?\d{3})\s*\(whatsapp\)/i);
   return t ? `961` + t[1].replace(/\D/g, ``).replace(/^0/, ``) : null;
 }
-function Qe() {
-  const [count, setCount] = (0, b.useState)(null);
-  const [busy, setBusy] = (0, b.useState)(true);
-  const [failed, setFailed] = (0, b.useState)(false);
-  (0, b.useEffect)(() => {
-    let active = true;
-    loadVisitorCount().then(value => {
-      if (active) {
-        setCount(value);
-        setFailed(false);
-      }
-    }).catch(() => {
-      if (active) setFailed(true);
-    }).finally(() => {
-      if (active) setBusy(false);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-  const refresh = async () => {
-    setBusy(true);
-    try {
-      setCount(await loadVisitorCount({
-        refreshOnly: true
-      }));
-      setFailed(false);
-    } catch {
-      setFailed(true);
-    } finally {
-      setBusy(false);
-    }
-  };
-  return (0, j.jsxs)('section', {
-    className: 'impact-card visitor-card',
-    'aria-label': 'Map visitors',
-    children: [(0, j.jsx)('div', {
-      className: 'impact-top',
-      children: (0, j.jsx)('small', {
-        children: 'MAP VISITORS'
-      })
-    }), (0, j.jsxs)('div', {
-      className: 'impact-main',
-      children: [(0, j.jsx)('strong', {
-        className: 'impact-number',
-        'aria-live': 'polite',
-        children: count === null ? '—' : count.toLocaleString('en-US')
-      }), (0, j.jsxs)('div', {
-        children: [(0, j.jsx)('b', {
-          children: 'Visitors'
-        }), (0, j.jsx)('small', {
-          children: 'Estimated browser visitors since tracking began'
-        })]
-      })]
-    }), (0, j.jsxs)('div', {
-      className: 'impact-bottom',
-      children: [(0, j.jsx)('small', {
-        className: 'visitor-explanation',
-        role: failed ? 'status' : undefined,
-        children: failed ? 'Visitor count is temporarily unavailable. Please try refreshing the count.' : busy && count === null ? 'Loading visitor count…' : 'Refreshing does not add another visitor.'
-      }), (0, j.jsx)('button', {
-        type: 'button',
-        className: 'visitor-refresh',
-        onClick: refresh,
-        disabled: busy,
-        'aria-label': 'Refresh visitor count',
-        children: busy ? 'Updating…' : 'Refresh count'
-      }), (0, j.jsx)('small', {
-        className: 'visitor-privacy',
-        children: 'One count per browser. Clearing browser data may count again.'
-      })]
-    })]
-  });
-}
 function $e({
   ngo: e,
   now: t
@@ -10511,57 +10437,6 @@ function $e({
       })]
     }), (0, j.jsx)(`p`, {
       children: `Confirm the receiving window and food type directly before travelling.`
-    })]
-  });
-}
-function tt() {
-  return (0, j.jsxs)(`div`, {
-    className: `prep-guide`,
-    children: [(0, j.jsxs)(`div`, {
-      className: `modal-eyebrow`,
-      children: [(0, j.jsx)(ue, {
-        size: 16
-      }), ` PREPARE WITH CARE`]
-    }), (0, j.jsxs)(`h2`, {
-      children: [`Ready to share.`, (0, j.jsx)(`br`, {}), (0, j.jsx)(`em`, {
-        children: `Safe to receive.`
-      })]
-    }), (0, j.jsx)(`p`, {
-      children: `General preparation guidance. Confirm the NGO’s own acceptance and handover requirements first.`
-    }), (0, j.jsxs)(`ol`, {
-      children: [(0, j.jsxs)(`li`, {
-        children: [(0, j.jsx)(`b`, {
-          children: `Agree before preparing.`
-        }), ` Confirm food types, quantity, receiving hours, exact location and safe storage arrangements.`]
-      }), (0, j.jsxs)(`li`, {
-        children: [(0, j.jsx)(`b`, {
-          children: `Check the food.`
-        }), ` Use wholesome food with intact packaging. Do not donate spoiled, recalled or contaminated food, or food beyond its use-by date.`]
-      }), (0, j.jsxs)(`li`, {
-        children: [(0, j.jsx)(`b`, {
-          children: `Pack and label.`
-        }), ` Use clean food-safe containers. Include the food name, ingredients and allergens, preparation or packaging date, and storage instructions.`]
-      }), (0, j.jsxs)(`li`, {
-        children: [(0, j.jsx)(`b`, {
-          children: `Keep the cold chain.`
-        }), ` Keep chilled food at 5°C or colder during storage and transport. Arrange temperature-controlled transport and a prompt handover.`]
-      })]
-    }), (0, j.jsx)(`div`, {
-      className: `prep-review`,
-      children: `Prepared from published food-safety guidance. Review by Dr. Rana and the NFS team is still pending.`
-    }), (0, j.jsxs)(`div`, {
-      className: `data-links`,
-      children: [(0, j.jsx)(`a`, {
-        target: `_blank`,
-        rel: `noreferrer`,
-        href: `https://www.fda.gov/food/retail-food-industryregulatory-assistance-training/key-steps-donating-food-retail-food-establishments`,
-        children: `FDA · Food donation steps ↗`
-      }), (0, j.jsx)(`a`, {
-        target: `_blank`,
-        rel: `noreferrer`,
-        href: `https://www.foodauthority.nsw.gov.au/retail/charities-groups-and-volunteers/donating-food-charities-and-non-profit-groups`,
-        children: `NSW Food Authority · Safe food donations ↗`
-      })]
     })]
   });
 }
@@ -10687,6 +10562,9 @@ function dt() {
     [He, Ue] = (0, b.useState)(`all`),
     [We, Ge] = (0, b.useState)(() => new Date());
   (0, b.useEffect)(() => {
+    loadVisitorCount().catch(() => {});
+  }, []);
+  (0, b.useEffect)(() => {
     if (v !== `nearby`) {
       locationRequest.current?.abort();
       locationRequest.current = null;
@@ -10789,10 +10667,10 @@ function dt() {
       children: [(0, j.jsxs)(`a`, {
         className: `brand`,
         href: `#`,
-        "aria-label": `LAURA Food Donation home`,
+        "aria-label": `Food Connect home`,
         children: [(0, j.jsx)(ut, {}), (0, j.jsxs)(`span`, {
-          children: [`LAURA Food Donation`, (0, j.jsx)(`small`, {
-            children: `GOOD FOOD. SHARED.`
+          children: [`Food Connect`, (0, j.jsx)(`small`, {
+            children: `Share food. Waste less.`
           })]
         })]
       }), (0, j.jsxs)(`nav`, {
@@ -10813,8 +10691,8 @@ function dt() {
         children: [(0, j.jsx)(`button`, {
           className: `credits-info-button`,
           onClick: () => y(`credits`),
-          "aria-label": `About LAURA and credits`,
-          title: `About LAURA and credits`,
+          "aria-label": `About Food Connect and credits`,
+          title: `About Food Connect and credits`,
           children: (0, j.jsx)(E, {
             size: 18
           })
@@ -10843,20 +10721,12 @@ function dt() {
       children: [(0, j.jsxs)(`section`, {
         className: `intro`,
         children: [(0, j.jsxs)(`div`, {
-          children: [(0, j.jsxs)(`div`, {
-            className: `eyebrow`,
-            children: [(0, j.jsx)(`span`, {
-              className: `tiny-leaf`,
-              children: (0, j.jsx)(ue, {
-                size: 12
-              })
-            }), ` SMALL ACTS. FULLER TABLES.`]
-          }), (0, j.jsxs)(`h1`, {
+          children: [(0, j.jsxs)(`h1`, {
             children: [`Good food. `, (0, j.jsx)(`em`, {
-              children: `Another beginning.`
+              children: `Shared.`
             })]
           }), (0, j.jsx)(`p`, {
-            children: `Connect your surplus with a purpose. Find a food donation NGO near you in Lebanon.`
+            children: `Connect your surplus with a purpose. Find an NGO near you that accepts food donations.`
           }), (0, j.jsxs)(`button`, {
             className: `mobile-donate text-link`,
             onClick: bt,
@@ -10864,7 +10734,7 @@ function dt() {
               size: 14
             })]
           })]
-        }), (0, j.jsx)(Qe, {})]
+        })]
       }), (0, j.jsxs)('aside', {
         className: 'directory-notice',
         'aria-labelledby': 'directory-notice-title',
@@ -11200,8 +11070,6 @@ function dt() {
             className: `map-coordinates`,
             children: [(0, j.jsx)(`span`, {
               children: `33°53′ N \xA035°30′ E`
-            }), (0, j.jsx)(`span`, {
-              children: `THE LEBANON FOOD SHARING ATLAS`
             })]
           }), (0, j.jsxs)(`button`, {
             className: `reset-map`,
@@ -11266,22 +11134,15 @@ function dt() {
         children: [(0, j.jsxs)(`span`, {
           children: [(0, j.jsx)(`span`, {
             className: `nfs-mark`,
-            children: `NFS`
-          }), ` A Nutrition & Food Sciences initiative`]
+            children: `Food Connect`
+          }), ` An initiative of the Department of Nutrition and Food Science`]
         })]
       }), (0, j.jsxs)(`section`, {
         id: `how-it-works`,
         className: `how-section`,
         children: [(0, j.jsxs)(`div`, {
           className: `how-intro`,
-          children: [(0, j.jsx)(`div`, {
-            className: `eyebrow`,
-            children: `FROM SURPLUS TO SOMETHING GOOD`
-          }), (0, j.jsxs)(`h2`, {
-            children: [`A little thought.`, (0, j.jsx)(`br`, {}), (0, j.jsx)(`em`, {
-              children: `A fuller table.`
-            })]
-          }), (0, j.jsxs)(`p`, {
+          children: [(0, j.jsxs)(`p`, {
             children: [`For households, caterers, wedding planners,`, (0, j.jsx)(`br`, {}), `and anyone with good food to share.`]
           }), (0, j.jsxs)(`button`, {
             className: `text-link`,
@@ -11289,41 +11150,15 @@ function dt() {
             children: ["Browse the map ", (0, j.jsx)(ee, {
               size: 16
             })]
-          }), (0, j.jsxs)(`button`, {
-            className: `text-link prep-link`,
-            onClick: () => y(`prep`),
-            children: [`Donation preparation guide `, (0, j.jsx)(ue, {
-              size: 15
-            })]
           })]
         }), (0, j.jsxs)(`div`, {
           className: `steps`,
           children: [(0, j.jsxs)(`div`, {
-            children: [(0, j.jsx)(`span`, {
-              className: `step-number`,
-              children: `01`
-            }), (0, j.jsx)(me, {}), (0, j.jsx)(`h3`, {
+            children: [(0, j.jsx)(me, {}), (0, j.jsx)(`h2`, {
+              className: `step-title`,
               children: `Find your connection`
             }), (0, j.jsx)(`p`, {
-              children: `Explore the map or choose a town to discover NGOs close to you.`
-            })]
-          }), (0, j.jsxs)(`div`, {
-            children: [(0, j.jsx)(`span`, {
-              className: `step-number`,
-              children: `02`
-            }), (0, j.jsx)(ye, {}), (0, j.jsx)(`h3`, {
-              children: `Make the first call`
-            }), (0, j.jsx)(`p`, {
-              children: `Confirm food types, quantity, timing, and the exact handover location.`
-            })]
-          }), (0, j.jsxs)(`div`, {
-            children: [(0, j.jsx)(`span`, {
-              className: `step-number`,
-              children: `03`
-            }), (0, j.jsx)(ue, {}), (0, j.jsx)(`h3`, {
-              children: `Give food a new story`
-            }), (0, j.jsx)(`p`, {
-              children: `Agree on safe packaging and transport with the NGO before sharing.`
+              children: `Explore the map to identify an NGO close to you.`
             })]
           })]
         })]
@@ -11333,28 +11168,30 @@ function dt() {
         children: [(0, j.jsxs)('div', {
           children: [(0, j.jsx)('h2', {
             children: 'Would your foundation like to be listed?'
-          }), (0, j.jsx)('p', {
-            children: "For listing requests, corrections or updates to your NGO’s details, email nfs@lau.edu.lb. Requests are subject to LAU review and do not establish affiliation or partnership."
+          }), (0, j.jsx)('a', {
+            className: 'source-link',
+            href: './terms.html#listing-requests',
+            children: 'See listing requests in the Terms'
           })]
         }), (0, j.jsx)('a', {
-          href: 'mailto:Nfs@lau.edu.lb?subject=Foundation%20listing%20request',
-          children: 'Nfs@lau.edu.lb'
+          href: 'mailto:nfs@lau.edu.lb?subject=Foundation%20listing%20request',
+          children: 'nfs@lau.edu.lb'
         })]
       }), (0, j.jsxs)(`footer`, {
-        children: [(0, j.jsxs)(`a`, {
+        children: [(0, j.jsx)(`a`, {
           className: `brand`,
           href: `#`,
-          children: [(0, j.jsx)(ut, {}), (0, j.jsxs)(`span`, {
-            children: [`LAURA Food Donation`, (0, j.jsx)(`small`, {
-              children: `GOOD FOOD. SHARED.`
+          children: (0, j.jsxs)(`span`, {
+            children: [`Food Connect`, (0, j.jsx)(`small`, {
+              children: `Share food. Waste less.`
             })]
-          })]
+          })
         }), (0, j.jsx)(`p`, {
           children: "Last updated version 2026."
         }), (0, j.jsxs)(`div`, {
           children: [(0, j.jsxs)(`button`, {
             onClick: () => y(`credits`),
-            children: [`About LAURA `, (0, j.jsx)(E, {
+            children: [`About Food Connect `, (0, j.jsx)(E, {
               size: 13
             })]
           }), (0, j.jsxs)(`button`, {
@@ -11366,7 +11203,7 @@ function dt() {
         }), (0, j.jsx)('a', {
           className: 'terms-link',
           href: './terms.html',
-          children: 'Terms of Use and Disclaimer'
+          children: 'Terms'
         })]
       })]
     }), se && (0, j.jsxs)(`div`, {
@@ -11383,17 +11220,17 @@ function dt() {
       })]
     }), v && (0, j.jsx)(pt, {
       onClose: () => y(null),
-      children: v === `prep` ? (0, j.jsx)(tt, {}) : v === `credits` ? (0, j.jsx)(Be, {}) : v === `about` ? (0, j.jsxs)(j.Fragment, {
+      children: v === `credits` ? (0, j.jsx)(Be, {}) : v === `about` ? (0, j.jsxs)(j.Fragment, {
         children: [(0, j.jsxs)(`div`, {
           className: `modal-eyebrow`,
-          children: [(0, j.jsx)(ut, {}), ` THE IDEA BEHIND LAURA Food Donation`]
+          children: [(0, j.jsx)(ut, {}), ` THE IDEA BEHIND Food Connect`]
         }), (0, j.jsxs)(`h2`, {
           children: [`There’s room for`, (0, j.jsx)(`br`, {}), (0, j.jsx)(`em`, {
             children: `one more story.`
           })]
         }), (0, j.jsx)(`p`, {
           className: `modal-lead`,
-          children: `Good food brings us together. LAURA Food Donation helps it reach a little further.`
+          children: `Good food brings us together. Food Connect helps it reach a little further.`
         }), (0, j.jsx)(`p`, {
           children: `An NFS informational directory of independent NGOs that may accept food donations. Donors must contact NGOs directly; LAU does not arrange donations or endorse listed organizations.`
         }), (0, j.jsx)(`p`, {
@@ -11677,7 +11514,7 @@ function pt({
       className: `modal`,
       role: `dialog`,
       "aria-modal": `true`,
-      "aria-label": `LAURA Food Donation information`,
+      "aria-label": `Food Connect information`,
       ref: n,
       children: [(0, j.jsx)(`button`, {
         className: `modal-close`,
@@ -11739,7 +11576,7 @@ function mt({
     }), (0, j.jsx)(`p`, {
       children: `“Accepts food donations” comes from the NFS list. Donation reception schedules remain unconfirmed. Published office hours are shown separately where an official source was found. An office schedule never enables a receiving-now badge. Five original records specify canned or pantry food only.`
     }), (0, j.jsx)(`p`, {
-      children: `Saved NGOs stay on this device. The visitor counter estimates distinct anonymous browsers, not donations. Refreshing does not add a visitor. A different browser or cleared cookies may count again.`
+      children: `Saved NGOs stay on this device. The site estimates distinct anonymous browser visits. A different browser or cleared browser data may count again.`
     }), (0, j.jsxs)(`div`, {
       className: `data-links`,
       children: [(0, j.jsxs)(`a`, {
