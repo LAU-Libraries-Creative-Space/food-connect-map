@@ -17738,11 +17738,7 @@ function iu({
     }), (0, $.jsxs)(`div`, {
       className: `atlas-editorial`,
       children: [(0, $.jsx)(`span`, {
-        children: `THE GIVING LANDSCAPE`
-      }), (0, $.jsxs)(`h3`, {
-        children: [`A country connected`, (0, $.jsx)(`br`, {}), (0, $.jsx)(`em`, {
-          children: `by kindness.`
-        })]
+        children: `THE FOOD DONATION LANDSCAPE`
       }), (0, $.jsxs)(`p`, {
         children: [`Real terrain. `, t.length, ` giving places.`, (0, $.jsx)(`br`, {}), `Find where your next small act begins.`]
       })]
