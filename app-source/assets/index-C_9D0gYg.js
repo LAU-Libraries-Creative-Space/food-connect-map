@@ -10283,7 +10283,7 @@ function Be() {
       }), (0, j.jsx)(`strong`, {
         children: `Mr. Saad Salloum`
       }), (0, j.jsxs)(`p`, {
-        children: [`Lead Creative Space Supervisor`, (0, j.jsx)(`br`, {}), `University Libraries`]
+        children: [`Lead Creative Space Supervisor`, (0, j.jsx)(`br`, {}), `University Librarian`]
       })]
     }), (0, j.jsxs)(`section`, {
       children: [(0, j.jsx)(`h3`, {
@@ -10742,10 +10742,14 @@ function dt() {
           id: 'directory-notice-title',
           children: 'Important Notice'
         }), (0, j.jsx)('p', {
-          children: "This platform is an informational directory only. LAU does not manage food donations, endorse, or affiliate with any listed NGO, or assume responsibility for donation arrangements or outcomes. Donors must contact the NGO directly before making any donation to confirm acceptance conditions and the exact location."
+          children: "This platform is an LAU initiative designed to facilitate connections between food donors and NGOs, promote responsible food donation practices, and support community engagement."
+        }), (0, j.jsx)('p', {
+          children: "While LAU facilitates access to relevant information through this directory, donation arrangements are coordinated directly between donors and recipient NGOs, who remain responsible for ensuring that the collection, delivery, storage, handling, and distribution of donated food comply with applicable laws and food safety requirements. To ensure a smooth and successful donation experience, we encourage donors to connect directly with their selected NGO prior to making a donation."
+        }), (0, j.jsx)('p', {
+          children: "Given the facilitative nature of the platform, LAU shall not be held liable for donation-related activities or their outcomes, or for inaccuracies or changes in information supplied by listed NGOs."
         }), (0, j.jsx)('a', {
           href: './terms.html',
-          children: 'Terms of Use and Disclaimer'
+          children: 'Terms'
         })]
       }), (0, j.jsxs)(`section`, {
         id: `explore`,
@@ -11232,7 +11236,7 @@ function dt() {
           className: `modal-lead`,
           children: `Good food brings us together. Food Connect helps it reach a little further.`
         }), (0, j.jsx)(`p`, {
-          children: `An NFS informational directory of independent NGOs that may accept food donations. Donors must contact NGOs directly; LAU does not arrange donations or endorse listed organizations.`
+          children: `An NFS informational directory of independent NGOs that may accept food donations. Donors are encouraged to contact NGOs directly. LAU does not arrange donations or endorse listed organizations.`
         }), (0, j.jsx)(`p`, {
           children: `It gives individuals, wedding planners, caterers, and event organizers a practical starting point for sharing surplus food and reducing food waste.`
         }), (0, j.jsxs)(`div`, {
