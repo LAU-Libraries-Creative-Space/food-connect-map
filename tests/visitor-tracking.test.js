@@ -32,3 +32,59 @@ test('Server build retains the same-origin POST counter and read-only GET refres
  assert.equal(await tracker.visit(),4);assert.equal(await tracker.read(),4);
  assert.deepEqual(calls.map(call=>call.options.method),['POST','GET']);assert.ok(calls.every(call=>call.url==='/api/visitors'&&call.options.credentials==='same-origin'));
 });
+
+test('A timed-out read falls back to the alternate URL for the same count', async () => {
+  const urls = [];
+  const tracker = createVisitorTracker({
+    provider: 'abacus', namespace: 'test', key: 'read-fallback', timeoutMs: 20,
+    fetchImpl: async (url, { signal }) => {
+      urls.push(url);
+      if (urls.length === 1) {
+        return new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason), { once: true }));
+      }
+      return Response.json({ value: '17' });
+    }
+  });
+  assert.equal(await tracker.read(), 17);
+  assert.deepEqual(urls, [
+    'https://abacus.jasoncameron.dev/get/test/read-fallback',
+    'https://abacus.jsn.cam/get/test/read-fallback'
+  ]);
+});
+
+test('The latest verified browser count survives a reload and a service outage', async () => {
+  const browser = storage();
+  const settings = {
+    provider: 'abacus', namespace: 'test', key: 'snapshot', storage: browser,
+    snapshot: { count: 12, savedAt: 1 }
+  };
+  const tracker = createVisitorTracker({
+    ...settings,
+    fetchImpl: async () => Response.json({ value: 31 })
+  });
+  assert.equal(tracker.lastKnown(), 12);
+  assert.equal(await tracker.read(), 31);
+
+  let unavailable = true;
+  const reopened = createVisitorTracker({
+    ...settings,
+    fetchImpl: async () => unavailable
+      ? new Response('Service unavailable', { status: 503 })
+      : Response.json({ value: 35 })
+  });
+  await assert.rejects(reopened.read());
+  assert.equal(reopened.lastKnown(), 31);
+  unavailable = false;
+  assert.equal(await reopened.read(), 35);
+  assert.equal(reopened.lastKnown(), 35);
+});
+
+test('An outage with no verified snapshot leaves the count unknown', async () => {
+  const tracker = createVisitorTracker({
+    provider: 'abacus', namespace: 'test', key: 'unavailable',
+    snapshot: { count: -1, savedAt: 1 },
+    fetchImpl: async () => { throw Error('Service unavailable'); }
+  });
+  await assert.rejects(tracker.read());
+  assert.equal(tracker.lastKnown(), null);
+});
