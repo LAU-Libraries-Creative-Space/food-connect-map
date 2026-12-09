@@ -1,5 +1,5 @@
 import { findCurrentLocation, locationErrorMessage } from './geolocation.js';
-import { loadVisitorCount } from './visitor-tracking.js';
+import { getLastVisitorCount, loadVisitorCount } from './visitor-tracking.js';
 const __vite__mapDeps = (i, m = __vite__mapDeps, d = m.f || (m.f = ["assets/MapView-CtthpP00.js", "assets/MapView-qvkd0SPb.css"])) => i.map(i => d[i]);
 var e = Object.create,
   t = Object.defineProperty,
@@ -10383,6 +10383,99 @@ function Ze(e) {
   let t = (e.contact || ``).match(/(\d{2}[ -]?\d{3}[ -]?\d{3})\s*\(whatsapp\)/i);
   return t ? `961` + t[1].replace(/\D/g, ``).replace(/^0/, ``) : null;
 }
+function VisitorCounter() {
+  const [state, setState] = (0, b.useState)(() => ({
+    count: getLastVisitorCount(),
+    status: 'loading'
+  }));
+  const refresh = (0, b.useRef)(null);
+  (0, b.useEffect)(() => {
+    let active = true;
+    let pending = false;
+    let retryTimer;
+    let attempts = 0;
+    const retryDelays = [5000, 30000];
+
+    async function update(firstVisit = false) {
+      if (!active || pending) return;
+      clearTimeout(retryTimer);
+      pending = true;
+      setState(previous => ({ ...previous, status: 'loading' }));
+      try {
+        const read = () => loadVisitorCount({ refreshOnly: true });
+        const count = await (firstVisit ? loadVisitorCount().catch(read) : read());
+        if (active) {
+          attempts = 0;
+          setState({ count, status: 'live' });
+        }
+      } catch {
+        if (active) {
+          setState({ count: getLastVisitorCount(), status: 'unavailable' });
+          const delay = retryDelays[attempts++];
+          if (delay !== undefined) retryTimer = setTimeout(update, delay);
+        }
+      } finally {
+        pending = false;
+      }
+    }
+
+    function refreshCount() {
+      attempts = 0;
+      update();
+    }
+
+    refresh.current = refreshCount;
+    window.addEventListener('online', refreshCount);
+    update(true);
+    return () => {
+      active = false;
+      clearTimeout(retryTimer);
+      window.removeEventListener('online', refreshCount);
+    };
+  }, []);
+
+  const busy = state.status === 'loading';
+  let message = '';
+  if (state.status !== 'live') {
+    message = state.count !== null
+      ? 'Showing the last available count.'
+      : busy ? 'Loading visitor count…' : 'Visitor count is temporarily unavailable.';
+  }
+  return (0, j.jsxs)('section', {
+    className: 'impact-card visitor-card',
+    'aria-label': 'Map visitors',
+    children: [(0, j.jsx)('div', {
+      className: 'impact-top',
+      children: (0, j.jsx)('small', { children: 'MAP VISITORS' })
+    }), (0, j.jsxs)('div', {
+      className: 'impact-main',
+      children: [(0, j.jsx)('strong', {
+        className: 'impact-number',
+        'aria-live': 'polite',
+        children: state.count === null ? '—' : state.count.toLocaleString('en-US')
+      }), (0, j.jsxs)('div', {
+        children: [(0, j.jsx)('b', { children: 'Visitors' }), (0, j.jsx)('small', {
+          children: 'Estimated browser visitors since tracking began'
+        })]
+      })]
+    }), (0, j.jsxs)('div', {
+      className: 'impact-bottom',
+      children: [(0, j.jsx)('small', {
+        className: 'visitor-explanation',
+        role: 'status',
+        children: message
+      }), (0, j.jsx)('button', {
+        type: 'button',
+        className: 'visitor-refresh',
+        disabled: busy,
+        onClick: () => refresh.current?.(),
+        'aria-label': 'Refresh visitor count',
+        children: busy ? 'Updating…' : 'Refresh count'
+      })]
+    })]
+  });
+}
+
 function $e({
   ngo: e,
   now: t
@@ -10562,9 +10655,6 @@ function dt() {
     [He, Ue] = (0, b.useState)(`all`),
     [We, Ge] = (0, b.useState)(() => new Date());
   (0, b.useEffect)(() => {
-    loadVisitorCount().catch(() => {});
-  }, []);
-  (0, b.useEffect)(() => {
     if (v !== `nearby`) {
       locationRequest.current?.abort();
       locationRequest.current = null;
@@ -10734,7 +10824,7 @@ function dt() {
               size: 14
             })]
           })]
-        })]
+        }), (0, j.jsx)(VisitorCounter, {})]
       }), (0, j.jsxs)('aside', {
         className: 'directory-notice',
         'aria-labelledby': 'directory-notice-title',
