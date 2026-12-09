@@ -1,6 +1,6 @@
 # Visitor tracking
 
-The GitHub Pages app shows a **shared estimate of browser visitors** using the public [Abacus counting service](https://github.com/JasonLovesDoggo/abacus). Its HTTPS API is `https://abacus.jasoncameron.dev`.
+The GitHub Pages app shows a **shared estimate of browser visitors** using the public [Abacus counting service](https://github.com/JasonLovesDoggo/abacus). The HTTPS addresses `https://abacus.jasoncameron.dev` and `https://abacus.jsn.cam` serve the same count.
 
 ## Counting behaviour
 
@@ -8,7 +8,9 @@ The GitHub Pages app shows a **shared estimate of browser visitors** using the p
 - A first visit increments the shared counter and stores a marker in that browser. Ordinary reloads and later visits from that browser only read the count.
 - The “Refresh count” button performs a read-only request. It never records an additional visit.
 - Web Locks coordinate simultaneous tabs where available. A shared pending marker avoids retrying an uncertain increment after a lost response.
-- If browser storage is blocked, the app reads the total without incrementing it. If the service fails, the interface reports the failure and does not fabricate a number.
+- If browser storage is blocked, the app reads the total without incrementing it.
+- If a read fails, the app tries the second service address. During an outage, the card labels the last verified count from this browser or the Pages build. The build includes a count only when it can verify one, and it can publish while the service is down.
+- The card retries failed updates in the background and when the browser reconnects. Refreshes, retries after an uncertain increment, and build-time snapshots all read without incrementing.
 - The Windows/server version retains its separate HTTP-only-cookie visitor API. Its local count is not combined with the public Pages count.
 
 ## Privacy and accuracy
@@ -21,6 +23,6 @@ An institution-managed analytics backend can replace this service later without 
 
 ## Verification
 
-The client tests cover first visits, concurrent tabs, read-only refreshes, reloads, blocked storage, failure responses and the separate server API. A live integration test uses an isolated test counter rather than increasing the production total.
+The client tests cover first visits, concurrent tabs, read-only refreshes, reloads, blocked storage, timeouts, fallback reads, snapshots and the separate server API. Live integration tests use read-only production requests or an isolated test counter.
 
 References: [Abacus API routes](https://github.com/JasonLovesDoggo/abacus/blob/main/main.go), [counter implementation](https://github.com/JasonLovesDoggo/abacus/blob/main/routes.go).

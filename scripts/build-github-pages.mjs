@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {createVisitorTracker} from '../app-source/assets/visitor-tracking.js';
 
 // Pages uses a public aggregate counter; Windows/server builds use their own API.
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -9,6 +10,20 @@ const suppliedBase = process.argv[2] ?? process.env.BASE_PATH ?? '/laura-ngo-map
 const base = '/' + suppliedBase.split('/').filter(Boolean).join('/') + '/';
 const basePath = base === '//' ? '/' : base;
 if (!/^\/(?:[A-Za-z0-9._~-]+\/)*$/.test(basePath) || basePath.split('/').some(p => p === '.' || p === '..')) throw Error('Use a URL path such as /laura-ngo-map/');
+
+const visitorCounter = {
+  provider: 'abacus',
+  namespace: 'lau-libraries-creative-space',
+  key: 'laura-map-visitors-20261105'
+};
+// A verified count from build time can help a new browser during an outage.
+const snapshot = createVisitorTracker({...visitorCounter, timeoutMs: 2200})
+  .read()
+  .then(count => `<meta name="laura-visitor-snapshot" content="${count}:${Date.now()}">`)
+  .catch(() => '');
+const visitorMetadata = `<meta name="laura-visitor-counter" content="${visitorCounter.provider}">` +
+  `<meta name="laura-visitor-namespace" content="${visitorCounter.namespace}">` +
+  `<meta name="laura-visitor-key" content="${visitorCounter.key}">`;
 
 await import('./build.mjs');
 const target = path.join(root, 'github-pages');
@@ -30,7 +45,7 @@ async function transform(directory) {
       if (!source.includes(helper)) throw Error('Expected the original Vite preload helper');
       source = source.replace(helper, 'return ' + JSON.stringify(basePath) + ' + e;');
     }
-    if(entry.name==='index.html')source=source.replace('</head>','<meta name="laura-visitor-counter" content="abacus"><meta name="laura-visitor-namespace" content="lau-libraries-creative-space"><meta name="laura-visitor-key" content="laura-map-visitors-20261105"></head>');
+    if (entry.name === 'index.html') source = source.replace('</head>', visitorMetadata + await snapshot + '</head>');
     await fs.writeFile(file, source);
   }
 }
