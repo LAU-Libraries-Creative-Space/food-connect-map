@@ -16,11 +16,23 @@ const visitorCounter = {
   namespace: 'lau-libraries-creative-space',
   key: 'laura-map-visitors-20261105'
 };
-// A verified count from build time can help a new browser during an outage.
-const snapshot = createVisitorTracker({...visitorCounter, timeoutMs: 2200})
+// A verified count from this build or the preceding deployment helps a new
+// browser during a counter outage. The build can finish without either.
+const snapshot = createVisitorTracker({...visitorCounter, timeoutMs: 5000})
   .read()
   .then(count => `<meta name="laura-visitor-snapshot" content="${count}:${Date.now()}">`)
-  .catch(() => '');
+  .catch(async () => {
+    try {
+      const response = await fetch('https://lau-libraries-creative-space.github.io/laura-ngo-map/', {
+        signal: AbortSignal.timeout(3000)
+      });
+      if (!response.ok) return '';
+      const page = await response.text();
+      return page.match(/<meta name="laura-visitor-snapshot" content="\d+:\d+">/)?.[0] ?? '';
+    } catch {
+      return '';
+    }
+  });
 const visitorMetadata = `<meta name="laura-visitor-counter" content="${visitorCounter.provider}">` +
   `<meta name="laura-visitor-namespace" content="${visitorCounter.namespace}">` +
   `<meta name="laura-visitor-key" content="${visitorCounter.key}">`;
