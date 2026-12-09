@@ -15,7 +15,7 @@ export function createVisitorTracker({
   locks,
   snapshot,
   fetchImpl = globalThis.fetch,
-  timeoutMs = 4500
+  timeoutMs = 15000
 } = {}) {
   const marker = `laura:counted-browser:${namespace}:${key}`;
   const snapshotKey = `laura:visitor-snapshot:${provider}:${namespace}:${key}`;
@@ -32,6 +32,12 @@ export function createVisitorTracker({
   }
 
   let visitPromise;
+  function remember(count) {
+    latest = { count, savedAt: Date.now() };
+    try { storage?.setItem(snapshotKey, JSON.stringify(latest)); } catch {}
+    return count;
+  }
+
   async function request(action, host = ABACUS) {
     const url = external ? `${host}/${action}/${namespace}/${key}` : '/api/visitors';
     const controller = new AbortController();
@@ -52,8 +58,6 @@ export function createVisitorTracker({
       const count = typeof value === 'number' ? value :
         typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : NaN;
       if (!Number.isSafeInteger(count) || count < 0) throw Error('Invalid visitor count');
-      latest = { count, savedAt: Date.now() };
-      try { storage?.setItem(snapshotKey, JSON.stringify(latest)); } catch {}
       return count;
     } finally {
       clearTimeout(timeout);
@@ -61,15 +65,37 @@ export function createVisitorTracker({
   }
 
   async function read() {
+    if (!external) {
+      try {
+        return remember(await request('get'));
+      } catch {
+        return remember(await request('get'));
+      }
+    }
+
+    let startAlternate;
+    const alternate = new Promise((resolve, reject) => {
+      let started = false;
+      startAlternate = () => {
+        if (started) return;
+        started = true;
+        request('get', ABACUS_ALTERNATE).then(resolve, reject);
+      };
+    });
+    const timer = setTimeout(startAlternate, 1200);
     try {
-      return await request('get');
-    } catch {
-      return request('get', ABACUS_ALTERNATE);
+      const primary = request('get').catch(error => {
+        startAlternate();
+        throw error;
+      });
+      return remember(await Promise.any([primary, alternate]));
+    } finally {
+      clearTimeout(timer);
     }
   }
 
   async function recordBrowser() {
-    if (!external) return request('hit');
+    if (!external) return remember(await request('hit'));
     // Without durable storage the browser can display the count without recording a duplicate.
     try {
       if (!storage || storage.getItem(marker) !== null) return read();
@@ -78,7 +104,7 @@ export function createVisitorTracker({
       return read();
     }
     // An uncertain hit may already have reached the service. Recover with reads only.
-    const count = await request('hit');
+    const count = remember(await request('hit'));
     try { storage.setItem(marker, '1'); } catch {}
     return count;
   }
