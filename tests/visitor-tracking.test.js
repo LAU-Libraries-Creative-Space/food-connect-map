@@ -79,6 +79,20 @@ test('The latest verified browser count survives a reload and a service outage',
   assert.equal(reopened.lastKnown(), 35);
 });
 
+test('A slow primary read cannot delay the alternate or replace its verified count', async () => {
+  let finishPrimary;
+  const tracker = createVisitorTracker({
+    provider: 'abacus', namespace: 'test', key: 'slow-primary',
+    fetchImpl: async url => url.includes('abacus.jsn.cam')
+      ? Response.json({ value: 28 })
+      : new Promise(resolve => { finishPrimary = resolve; })
+  });
+  assert.equal(await tracker.read(), 28);
+  finishPrimary(Response.json({ value: 27 }));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(tracker.lastKnown(), 28);
+});
+
 test('An outage with no verified snapshot leaves the count unknown', async () => {
   const tracker = createVisitorTracker({
     provider: 'abacus', namespace: 'test', key: 'unavailable',
