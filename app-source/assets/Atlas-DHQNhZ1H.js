@@ -17732,15 +17732,10 @@ function iu({
           size: 12
         })
       })]
-    }), (0, $.jsx)(`span`, {
-      className: `atlas-view-tag`,
-      children: `LEBANON / IN RELIEF`
     }), (0, $.jsxs)(`div`, {
       className: `atlas-editorial`,
       children: [(0, $.jsx)(`span`, {
         children: `THE FOOD DONATION LANDSCAPE`
-      }), (0, $.jsxs)(`p`, {
-        children: [`Real terrain. `, t.length, ` giving places.`, (0, $.jsx)(`br`, {}), `Find where your next small act begins.`]
       })]
     }), (0, $.jsxs)(`div`, {
       className: `atlas-journey`,

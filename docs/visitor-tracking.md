@@ -6,11 +6,11 @@ The GitHub Pages app shows a **shared estimate of browser visitors** using the p
 
 - The Pages build adds the counter configuration to the HTML. Its namespace is `lau-libraries-creative-space`, and its key is `laura-map-visitors-20261105`.
 - A first visit increments the shared counter and stores a marker in that browser. Ordinary reloads and later visits from that browser only read the count.
-- The “Refresh count” button performs a read-only request. It never records an additional visit.
+- The public card reads the count automatically. Background updates use read-only requests.
 - Web Locks coordinate simultaneous tabs where available. A shared pending marker avoids retrying an uncertain increment after a lost response.
 - If browser storage is blocked, the app reads the total without incrementing it.
 - If a read fails or is slow, the app tries the second service address and uses the first valid response. During an outage, the card labels the last verified count from this browser or the Pages build. A new build can reuse the preceding deployment’s verified snapshot if the service is down.
-- The card retries failed updates in the background and when the browser reconnects. Refreshes, retries after an uncertain increment, and build-time snapshots all read without incrementing.
+- The card retries failed updates in the background and when the browser reconnects. Retries after an uncertain increment and build-time snapshots read without incrementing.
 - The Windows/server version retains its separate HTTP-only-cookie visitor API. Its local count is not combined with the public Pages count.
 
 ## Privacy and accuracy

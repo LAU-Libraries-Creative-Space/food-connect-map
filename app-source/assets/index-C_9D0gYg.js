@@ -10241,7 +10241,7 @@ function Be() {
       className: `credits-kicker`,
       children: `UNIVERSITY LIBRARIES · CREATIVE SPACE`
     }), (0, j.jsxs)(`h2`, {
-      children: [`Food `, (0, j.jsx)(`em`, {
+      children: [`Food`, (0, j.jsx)(`em`, {
         children: `Connect`
       })]
     }), (0, j.jsx)(`p`, {
@@ -10253,7 +10253,13 @@ function Be() {
       }), (0, j.jsx)(`strong`, {
         children: `Dr. Rana Rizk`
       }), (0, j.jsxs)(`p`, {
-        children: [`Assistant Professor of Nutrition`, (0, j.jsx)(`br`, {}), `Department of Nutrition and Food Science`]
+         children: [`Assistant Professor of Nutrition`, (0, j.jsx)(`br`, {}), `Department of Nutrition and Food Science`]
+      }), (0, j.jsx)(`a`, {
+        className: `source-link`,
+        href: `https://soas.lau.edu.lb/about/people/rana-rizk.php`,
+        target: `_blank`,
+        rel: `noreferrer`,
+        children: `Official LAU profile ↗`
       })]
     }), (0, j.jsxs)(`section`, {
       children: [(0, j.jsx)(`h3`, {
@@ -10313,70 +10319,11 @@ function Be() {
     })]
   });
 }
-var Ve = [`Sun`, `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat`];
-function Ue(e = new Date()) {
-  let t = Object.fromEntries(new Intl.DateTimeFormat(`en-GB`, {
-    timeZone: `Asia/Beirut`,
-    weekday: `short`,
-    year: `numeric`,
-    month: `2-digit`,
-    day: `2-digit`,
-    hour: `2-digit`,
-    minute: `2-digit`,
-    hourCycle: `h23`
-  }).formatToParts(e).map(e => [e.type, e.value]));
-  return {
-    date: `${t.year}-${t.month}-${t.day}`,
-    day: Ve.indexOf(t.weekday),
-    minute: Number(t.hour) * 60 + Number(t.minute)
-  };
-}
-var We = e => /^([01]\d|2[0-3]):[0-5]\d$/.test(e) ? Number(e.slice(0, 2)) * 60 + Number(e.slice(3)) : NaN,
-  Ge = e => Array.isArray(e) && e.every(e => Array.isArray(e) && e.length === 2 && e.every(e => Number.isFinite(We(e))) && e[0] !== e[1]);
-function Ke(e, t = new Date()) {
-  let n = e.donationHours,
-    r = {
-      state: `unknown`,
-      label: `Donation hours · call to confirm`
-    };
-  if (!n?.verified || n.kind !== `donation` || !n.sourceUrl || !n.verifiedAt) return r;
-  let i = (t - new Date(n.verifiedAt + `T00:00:00Z`)) / 864e5;
-  if (!Number.isFinite(i) || i > 90 || i < -1) return {
-    ...r,
-    label: `Donation hours · reconfirm schedule`
-  };
-  let {
-      date: a,
-      day: o,
-      minute: s
-    } = Ue(t),
-    c = new Date(Date.parse(a + `T12:00:00Z`) - 864e5).toISOString().slice(0, 10),
-    l = (e, t) => Object.hasOwn(n.exceptions || {}, t) ? n.exceptions[t] : n.weekly?.[e],
-    u = l(o, a),
-    d = l((o + 6) % 7, c);
-  if (!Ge(u)) return r;
-  if (!Object.hasOwn(n.exceptions || {}, a) && Ge(d)) {
-    for (let [e, t] of d) if (We(t) < We(e) && s < We(t)) return {
-      state: `open`,
-      label: `Receiving until ${t}`
-    };
-  }
-  for (let [e, t] of u) {
-    let n = We(e),
-      r = We(t);
-    if (s >= n && (r < n || s < r)) return {
-      state: `open`,
-      label: `Receiving until ${t}${r < n ? ` tomorrow` : ``}`
-    };
-  }
-  let f = u.find(([e]) => We(e) > s);
-  return f ? {
-    state: `closed`,
-    label: `Receiving starts ${f[0]}`
-  } : !Object.hasOwn(n.exceptions || {}, a) && !Ge(d) ? r : {
-    state: `closed`,
-    label: `Outside donation reception hours`
-  };
+const DONATION_HOURS_LABEL = 'Donation hours · call to confirm';
+function needsHoursConfirmation({ donationHours: hours }, now) {
+  if (!hours?.verified || hours.kind !== 'donation' || !hours.sourceUrl || !hours.verifiedAt) return true;
+  const daysSinceVerification = (now - new Date(hours.verifiedAt + 'T00:00:00Z')) / 86400000;
+  return !Number.isFinite(daysSinceVerification) || daysSinceVerification > 90 || daysSinceVerification < -1;
 }
 function Ze(e) {
   if (e.whatsapp) return e.whatsapp;
@@ -10388,13 +10335,12 @@ function VisitorCounter() {
     count: getLastVisitorCount(),
     status: 'loading'
   }));
-  const refresh = (0, b.useRef)(null);
   (0, b.useEffect)(() => {
     let active = true;
     let pending = false;
     let retryTimer;
     let attempts = 0;
-    const retryDelays = [5000, 30000];
+    const retryDelays = [5000, 30000, 60000];
 
     async function update(firstVisit = false) {
       if (!active || pending) return;
@@ -10411,8 +10357,8 @@ function VisitorCounter() {
       } catch {
         if (active) {
           setState({ count: getLastVisitorCount(), status: 'unavailable' });
-          const delay = retryDelays[attempts++];
-          if (delay !== undefined) retryTimer = setTimeout(update, delay);
+          const delay = retryDelays[Math.min(attempts++, retryDelays.length - 1)];
+          retryTimer = setTimeout(update, delay);
         }
       } finally {
         pending = false;
@@ -10424,7 +10370,6 @@ function VisitorCounter() {
       update();
     }
 
-    refresh.current = refreshCount;
     window.addEventListener('online', refreshCount);
     update(true);
     return () => {
@@ -10438,8 +10383,8 @@ function VisitorCounter() {
   let message = '';
   if (state.status !== 'live') {
     message = state.count !== null
-      ? 'Showing the last available count.'
-      : busy ? 'Loading visitor count…' : 'Visitor count is temporarily unavailable.';
+      ? busy ? 'Showing the last available count. Updating…' : 'Showing the last available count.'
+      : busy ? 'Loading visitor count…' : 'The visitor count will update automatically when the service is available.';
   }
   return (0, j.jsxs)('section', {
     className: 'impact-card visitor-card',
@@ -10458,75 +10403,37 @@ function VisitorCounter() {
           children: 'Estimated browser visitors since tracking began'
         })]
       })]
-    }), (0, j.jsxs)('div', {
+    }), message && (0, j.jsx)('div', {
       className: 'impact-bottom',
-      children: [(0, j.jsx)('small', {
+      children: (0, j.jsx)('small', {
         className: 'visitor-explanation',
         role: 'status',
         children: message
-      }), (0, j.jsx)('button', {
-        type: 'button',
-        className: 'visitor-refresh',
-        disabled: busy,
-        onClick: () => refresh.current?.(),
-        'aria-label': 'Refresh visitor count',
-        children: busy ? 'Updating…' : 'Refresh count'
-      })]
+      })
     })]
   });
 }
 
-function $e({
-  ngo: e,
-  now: t
-}) {
-  let n = Ke(e, t),
-    r = e.donationHours;
+function DonationReception({ ngo }) {
+  const { officeHours } = ngo;
   return (0, j.jsxs)(`div`, {
     className: `receiving`,
     children: [(0, j.jsx)(`h4`, {
       children: `BEFORE YOU BRING YOUR DONATION`
     }), (0, j.jsxs)(`div`, {
-      className: `receiving-status ${n.state}`,
-      children: [(0, j.jsx)(ie, {
-        size: 16
-      }), (0, j.jsx)(`b`, {
-        children: n.label
+      className: `receiving-status unknown`,
+      children: [(0, j.jsx)(ie, { size: 16 }), (0, j.jsx)(`b`, {
+        children: DONATION_HOURS_LABEL
       })]
-    }), r?.verified && r.kind === `donation` && (0, j.jsxs)(`details`, {
-      children: [(0, j.jsx)(`summary`, {
-        children: `Weekly donation schedule · Lebanon time`
-      }), (0, j.jsx)(`dl`, {
-        className: `schedule`,
-        children: Ve.map((e, t) => (0, j.jsxs)(`div`, {
-          children: [(0, j.jsx)(`dt`, {
-            children: e
-          }), (0, j.jsx)(`dd`, {
-            children: r.weekly?.[t]?.length ? r.weekly[t].map(e => e.join(`–`)).join(`, `) : Array.isArray(r.weekly?.[t]) ? `Closed` : `Not confirmed`
-          })]
-        }, e))
-      }), (0, j.jsxs)(`a`, {
-        className: `source-link`,
-        href: r.sourceUrl,
-        target: `_blank`,
-        rel: `noreferrer`,
-        children: [`Schedule source · checked `, r.verifiedAt, ` `, (0, j.jsx)(C, {
-          size: 12
-        })]
-      })]
-    }), e.officeHours && (0, j.jsxs)(`div`, {
+    }), officeHours && (0, j.jsxs)(`div`, {
       className: `office-hours`,
-      children: [(0, j.jsx)(`b`, {
-        children: `Published office hours`
-      }), (0, j.jsx)(`span`, {
-        children: e.officeHours.text
-      }), (0, j.jsxs)(`small`, {
-        children: [`Donation reception may differ. `, e.officeHours.branchNote]
+      children: [(0, j.jsx)(`span`, { children: officeHours.text }), (0, j.jsxs)(`small`, {
+        children: [`Donation reception may differ. `, officeHours.branchNote]
       }), (0, j.jsxs)(`a`, {
-        href: e.officeHours.sourceUrl,
+        href: officeHours.sourceUrl,
         target: `_blank`,
         rel: `noreferrer`,
-        children: [`Official source · checked `, e.officeHours.checkedAt, ` ↗`]
+        children: [`Official source · checked `, officeHours.checkedAt, ` ↗`]
       })]
     }), (0, j.jsx)(`p`, {
       children: `Confirm the receiving window and food type directly before travelling.`
@@ -10635,7 +10542,6 @@ function dt() {
     [n, r] = (0, b.useState)(!1),
     [i, a] = (0, b.useState)(``),
     [o, s] = (0, b.useState)(() => new URLSearchParams(location.search).get(`region`) || `all`),
-    [c, l] = (0, b.useState)(`all`),
     [u, d] = (0, b.useState)(Le),
     [f, p] = (0, b.useState)(!1),
     [m, h] = (0, b.useState)(null),
@@ -10652,7 +10558,7 @@ function dt() {
     [je, Ne] = (0, b.useState)(0),
     Pe = (0, b.useRef)(),
     locationRequest = (0, b.useRef)(null),
-    [He, Ue] = (0, b.useState)(`all`),
+    [hoursOnly, setHoursOnly] = (0, b.useState)(false),
     [We, Ge] = (0, b.useState)(() => new Date());
   (0, b.useEffect)(() => {
     if (v !== `nearby`) {
@@ -10687,14 +10593,14 @@ function dt() {
   let nt = e => pe(e),
     rt = e => d(t => t.includes(e) ? t.filter(t => t !== e) : [...t, e]),
     it = (0, b.useMemo)(() => {
-      let t = e.filter(e => (He === `all` || Ke(e, We).state === He) && (o === `all` || e.region === o) && (!f || u.includes(e.id)) && (c === `all` || (c === `pantry` ? e.pantryOnly : !e.pantryOnly)) && (!i || Oe([e.name, e.nameAr, e.district, e.region, e.locationLabel, e.addressAr].join(` `)).includes(Oe(i))));
+      let t = e.filter(e => (!hoursOnly || needsHoursConfirmation(e, We)) && (o === `all` || e.region === o) && (!f || u.includes(e.id)) && (!i || Oe([e.name, e.nameAr, e.district, e.region, e.locationLabel, e.addressAr].join(` `)).includes(Oe(i))));
       return t = t.map(e => ({
         ...e,
         distance: x ? ke(x.coords, [e.lng, e.lat]) : null
       })), x && te !== `all` && (t = t.filter(e => e.distance <= Number(te))), ie === `name` && t.sort((e, t) => e.name.localeCompare(t.name, `en`, {
         sensitivity: `base`
       }) || e.locationLabel.localeCompare(t.locationLabel) || e.id - t.id), ie === `nearby` && x && t.sort((e, t) => e.distance - t.distance || e.name.localeCompare(t.name) || e.id - t.id), t;
-    }, [e, i, o, c, f, u, x, te, ie, "all", He, We]),
+    }, [e, i, o, f, u, x, te, ie, hoursOnly, We]),
     at = e => {
       h(e), Ae(`map`);
       let t = new URL(location.href);
@@ -10709,7 +10615,7 @@ function dt() {
     e.length && m && !it.some(e => e.id === m.id) && ot();
   }, [it, m, e.length]);
   let st = () => {
-      s(`all`), a(``), l(`all`), p(!1), ne(`all`), S(null), ae(`name`), Ue(`all`), k(!1), ot(), Ne(e => e + 1);
+      s(`all`), a(``), p(!1), ne(`all`), S(null), ae(`name`), setHoursOnly(false), k(!1), ot(), Ne(e => e + 1);
     },
     dt = e => {
       s(e), ot();
@@ -10757,9 +10663,9 @@ function dt() {
       children: [(0, j.jsxs)(`a`, {
         className: `brand`,
         href: `#`,
-        "aria-label": `Food Connect home`,
+        "aria-label": `FoodConnect home`,
         children: [(0, j.jsx)(ut, {}), (0, j.jsxs)(`span`, {
-          children: [`Food Connect`, (0, j.jsx)(`small`, {
+          children: [`FoodConnect`, (0, j.jsx)(`small`, {
             children: `Share food. Waste less.`
           })]
         })]
@@ -10781,8 +10687,8 @@ function dt() {
         children: [(0, j.jsx)(`button`, {
           className: `credits-info-button`,
           onClick: () => y(`credits`),
-          "aria-label": `About Food Connect and credits`,
-          title: `About Food Connect and credits`,
+          "aria-label": `About FoodConnect and credits`,
+          title: `About FoodConnect and credits`,
           children: (0, j.jsx)(E, {
             size: 18
           })
@@ -10816,7 +10722,7 @@ function dt() {
               children: `Shared.`
             })]
           }), (0, j.jsx)(`p`, {
-            children: `Connect your surplus with a purpose. Find an NGO near you that accepts food donations.`
+            children: `Find an NGO near you that accepts food donations.`
           }), (0, j.jsxs)(`button`, {
             className: `mobile-donate text-link`,
             onClick: bt,
@@ -10896,48 +10802,24 @@ function dt() {
                   size: 13
                 })]
               }), (0, j.jsxs)(`button`, {
-                className: `filter-toggle ${c !== `all` || He !== `all` || Ee ? `active` : ``}`,
+                className: `filter-toggle ${hoursOnly || Ee ? `active` : ``}`,
                 onClick: () => k(!Ee),
                 "aria-expanded": Ee,
                 children: [(0, j.jsx)(Ce, {
                   size: 16
-                }), ` Filters`, (c !== `all` || He !== `all`) && (0, j.jsx)(`span`, {
+                }), ` Filters`, (hoursOnly) && (0, j.jsx)(`span`, {
                   className: `filter-dot`
                 })]
               })]
             }), Ee && (0, j.jsxs)(`div`, {
               className: `filter-panel`,
               children: [(0, j.jsxs)(`label`, {
-                children: [`Donation listing`, (0, j.jsxs)(`select`, {
-                  value: c,
-                  onChange: e => l(e.target.value),
-                  children: [(0, j.jsx)(`option`, {
-                    value: `all`,
-                    children: `All food donations`
-                  }), (0, j.jsx)(`option`, {
-                    value: `pantry`,
-                    children: `Canned / pantry food only`
-                  }), (0, j.jsx)(`option`, {
-                    value: `general`,
-                    children: `General listings · confirm food types`
-                  })]
-                })]
-              }), (0, j.jsxs)(`label`, {
-                children: [`Donation reception`, (0, j.jsxs)(`select`, {
-                  "aria-label": `Donation reception`,
-                  value: He,
-                  onChange: e => Ue(e.target.value),
-                  children: [(0, j.jsx)(`option`, {
-                    value: `all`,
-                    children: `Any reception status`
-                  }), (0, j.jsx)(`option`, {
-                    value: `open`,
-                    children: `Receiving now · confirmed hours`
-                  }), (0, j.jsx)(`option`, {
-                    value: `unknown`,
-                    children: `Hours need confirmation`
-                  })]
-                })]
+                className: 'hours-confirmation',
+                children: [(0, j.jsx)('input', {
+                  type: 'checkbox',
+                  checked: hoursOnly,
+                  onChange: event => setHoursOnly(event.target.checked)
+                }), 'Hours need confirmation']
               }), x && (0, j.jsxs)(`label`, {
                 children: [`Within straight-line distance`, (0, j.jsxs)(`select`, {
                   value: te,
@@ -11039,9 +10921,9 @@ function dt() {
             }) : it.length === 0 ? (0, j.jsxs)(`div`, {
               className: `empty`,
               children: [(0, j.jsx)(ue, {}), (0, j.jsx)(`h3`, {
-                children: f ? `Your giving places, together.` : He === `open` ? `No confirmed matches yet.` : `A little further may help.`
+                children: f ? `Your giving places, together.` : `A little further may help.`
               }), (0, j.jsx)(`p`, {
-                children: f ? `Tap the heart on an NGO to keep it here on this device.` : He === `open` ? `No matching NGO has confirmed donation hours for this time. Call directly or clear this filter.` : `Try another town or clear your filters to see more NGOs.`
+                children: f ? `Tap the heart on an NGO to keep it here on this device.` : `Try another town or clear your filters to see more NGOs.`
               }), (0, j.jsx)(`button`, {
                 className: `secondary`,
                 onClick: st,
@@ -11064,12 +10946,9 @@ function dt() {
                       className: `distance`,
                       children: [`~`, e.distance.toFixed(1), ` km`]
                     })]
-                  }), (0, j.jsxs)(`div`, {
-                    className: "card-tag plain-status",
-                    children: [e.pantryOnly ? `Canned & pantry only` : `Food donation listing`]
                   }), (0, j.jsx)(`div`, {
-                    className: `card-receiving ${Ke(e, We).state}`,
-                    children: Ke(e, We).label
+                    className: `card-receiving unknown`,
+                    children: DONATION_HOURS_LABEL
                   })]
                 }), (0, j.jsx)(C, {
                   size: 17,
@@ -11173,20 +11052,6 @@ function dt() {
             children: [(0, j.jsx)(ge, {
               size: 14
             }), ` All Lebanon`]
-          }), !m && g === `map` && (0, j.jsxs)(`div`, {
-            className: `map-note`,
-            children: [(0, j.jsx)(`div`, {
-              className: `note-leaf`,
-              children: (0, j.jsx)(ue, {
-                size: 21
-              })
-            }), (0, j.jsxs)(`div`, {
-              children: [`Every pin is a possibility.`, (0, j.jsx)(`small`, {
-                children: `Choose an NGO. Start a conversation. Share good food.`
-              })]
-            }), (0, j.jsx)(C, {
-              size: 18
-            })]
           }), (0, j.jsxs)(`div`, {
             className: `map-legend`,
             children: [(0, j.jsxs)(`span`, {
@@ -11203,9 +11068,7 @@ function dt() {
             saved: u.includes(m.id),
             onSave: () => rt(m.id),
             onClose: ot,
-            onCopy: gt,
-            onData: () => y(`data`),
-            now: We
+            onCopy: gt
           })]
         }), !m && (0, j.jsxs)(`div`, {
           className: `mobile-switch`,
@@ -11228,7 +11091,7 @@ function dt() {
         children: [(0, j.jsxs)(`span`, {
           children: [(0, j.jsx)(`span`, {
             className: `nfs-mark`,
-            children: `Food Connect`
+            children: `FoodConnect`
           }), ` An initiative of the Department of Nutrition and Food Science`]
         })]
       }), (0, j.jsxs)(`section`, {
@@ -11258,17 +11121,17 @@ function dt() {
         })]
       }), (0, j.jsxs)('section', {
         className: 'listing-contact',
-        'aria-label': 'Foundation listing requests',
+        'aria-label': 'NGO listing requests',
         children: [(0, j.jsxs)('div', {
           children: [(0, j.jsx)('h2', {
-            children: 'Would your foundation like to be listed?'
+            children: 'Would your NGO like to be listed?'
           }), (0, j.jsx)('a', {
             className: 'source-link',
             href: './terms.html#listing-requests',
             children: 'See listing requests in the Terms'
           })]
         }), (0, j.jsx)('a', {
-          href: 'mailto:nfs@lau.edu.lb?subject=Foundation%20listing%20request',
+          href: 'mailto:nfs@lau.edu.lb?subject=NGO%20listing%20request',
           children: 'nfs@lau.edu.lb'
         })]
       }), (0, j.jsxs)(`footer`, {
@@ -11276,16 +11139,16 @@ function dt() {
           className: `brand`,
           href: `#`,
           children: (0, j.jsxs)(`span`, {
-            children: [`Food Connect`, (0, j.jsx)(`small`, {
+            children: [`FoodConnect`, (0, j.jsx)(`small`, {
               children: `Share food. Waste less.`
             })]
           })
         }), (0, j.jsx)(`p`, {
-          children: "Last updated version 2026."
+          children: "Last updated version December 2026."
         }), (0, j.jsxs)(`div`, {
           children: [(0, j.jsxs)(`button`, {
             onClick: () => y(`credits`),
-            children: [`About Food Connect `, (0, j.jsx)(E, {
+            children: [`About FoodConnect `, (0, j.jsx)(E, {
               size: 13
             })]
           }), (0, j.jsxs)(`button`, {
@@ -11315,29 +11178,18 @@ function dt() {
     }), v && (0, j.jsx)(pt, {
       onClose: () => y(null),
       children: v === `credits` ? (0, j.jsx)(Be, {}) : v === `about` ? (0, j.jsxs)(j.Fragment, {
-        children: [(0, j.jsxs)(`div`, {
-          className: `modal-eyebrow`,
-          children: [(0, j.jsx)(ut, {}), ` THE IDEA BEHIND Food Connect`]
-        }), (0, j.jsxs)(`h2`, {
-          children: [`There’s room for`, (0, j.jsx)(`br`, {}), (0, j.jsx)(`em`, {
-            children: `one more story.`
-          })]
+        children: [(0, j.jsx)(`h2`, {
+          children: `Our story`
         }), (0, j.jsx)(`p`, {
           className: `modal-lead`,
-          children: `Good food brings us together. Food Connect helps it reach a little further.`
+          children: `FoodConnect is an informational directory of independent NGOs that may accept food donations. This initiative by the Department of Nutrition and Food Science at the Lebanese American University gives individuals, wedding planners, caterers, and event organizers a practical starting point for sharing surplus food and reducing food waste.`
         }), (0, j.jsx)(`p`, {
-          children: `An NFS informational directory of independent NGOs that may accept food donations. Donors are encouraged to contact NGOs directly. LAU does not arrange donations or endorse listed organizations.`
-        }), (0, j.jsx)(`p`, {
-          children: `It gives individuals, wedding planners, caterers, and event organizers a practical starting point for sharing surplus food and reducing food waste.`
+          children: `Donors are encouraged to contact NGOs directly. LAU does not arrange donations or endorse listed organizations.`
         }), (0, j.jsxs)(`div`, {
           className: `modal-stat`,
           children: [(0, j.jsxs)(`strong`, {
             children: [e.length, (0, j.jsx)(`small`, {
               children: `NGO records`
-            })]
-          }), (0, j.jsxs)(`strong`, {
-            children: [`8`, (0, j.jsx)(`small`, {
-              children: `regional groups`
             })]
           }), (0, j.jsxs)(`strong`, {
             children: [`1`, (0, j.jsx)(`small`, {
@@ -11425,9 +11277,7 @@ function ft({
   saved: t,
   onSave: n,
   onClose: r,
-  onCopy: a,
-  onData: o,
-  now: s
+  onCopy: a
 }) {
   let u = Ae(e),
     d = e.contact.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0];
@@ -11466,10 +11316,9 @@ function ft({
       children: e.nameAr
     }), (0, j.jsxs)(`div`, {
       className: "detail-status plain-status",
-      children: [e.pantryOnly ? `Canned & pantry food only` : `Contact NGO to confirm acceptance`]
-    }), (0, j.jsx)($e, {
-      ngo: e,
-      now: s
+      children: `Contact NGO to confirm acceptance`
+    }), (0, j.jsx)(DonationReception, {
+      ngo: e
     }), (0, j.jsxs)(`div`, {
       className: `detail-section`,
       children: [(0, j.jsx)(`h4`, {
@@ -11539,7 +11388,7 @@ function ft({
       }), (0, j.jsxs)(`details`, {
         className: `original-contact`,
         children: [(0, j.jsx)(`summary`, {
-          children: `Original NFS contact details`
+          children: `Contact details and notes`
         }), (0, j.jsx)(`p`, {
           children: e.contact
         }), e.notes && (0, j.jsx)(`p`, {
@@ -11608,7 +11457,7 @@ function pt({
       className: `modal`,
       role: `dialog`,
       "aria-modal": `true`,
-      "aria-label": `Food Connect information`,
+      "aria-label": `FoodConnect information`,
       ref: n,
       children: [(0, j.jsx)(`button`, {
         className: `modal-close`,
@@ -11632,12 +11481,8 @@ function mt({
       children: [(0, j.jsx)(E, {
         size: 18
       }), ` BEHIND THE PINS`]
-    }), (0, j.jsxs)(`h2`, {
-      children: [`A useful map.`, (0, j.jsx)(`br`, {}), (0, j.jsx)(`em`, {
-        children: `An honest starting point.`
-      })]
     }), (0, j.jsxs)(`p`, {
-      children: [`The directory uses all `, e.length, ` NGO records in the supplied NFS workbook, preserving its regional groups, original contact details, and food restrictions.`]
+      children: [`The directory uses all `, e.length, ` NGO records supplied by the NGOs.`]
     }), (0, j.jsxs)(`div`, {
       className: `data-facts`,
       children: [(0, j.jsxs)(`div`, {
@@ -11667,8 +11512,6 @@ function mt({
       })]
     }), (0, j.jsx)(`p`, {
       children: `Solid green pins indicate coordinates supported by a researched address or map listing. Outlined pins indicate an approximate neighborhood, town, or region. Each NGO’s details show the source and any location conflicts. These are map references, not confirmed donation handover points.`
-    }), (0, j.jsx)(`p`, {
-      children: `“Accepts food donations” comes from the NFS list. Donation reception schedules remain unconfirmed. Published office hours are shown separately where an official source was found. An office schedule never enables a receiving-now badge. Five original records specify canned or pantry food only.`
     }), (0, j.jsx)(`p`, {
       children: `Saved NGOs stay on this device. The site estimates distinct anonymous browser visits. A different browser or cleared browser data may count again.`
     }), (0, j.jsxs)(`div`, {
