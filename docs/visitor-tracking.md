@@ -2,9 +2,9 @@
 
 ## GitHub Pages
 
-The FoodConnect site is a public static website. It no longer displays a visitor total, publishes count snapshots or sends new visits to the previous public counter.
+The production FoodConnect map and Terms page send visitor events to Cloudflare Web Analytics. The signed-in site administrator can view Visits and Page Views in the [Cloudflare Web Analytics dashboard](https://dash.cloudflare.com/?to=/:account/web-analytics) for `lau-libraries-creative-space.github.io`. Cloudflare reporting starts with the new installation.
 
-Admin-only visitor statistics require an authenticated analytics dashboard. The public site can send anonymous analytics events to such a service. Keep its reporting endpoints and credentials behind the admin sign-in.
+The Pages build adds the public analytics script when publishing `main` from the official repository. Local builds and forks skip it. The site token identifies the analytics property for event collection. Access to the reports requires a Cloudflare account with permission to view Web Analytics.
 
 ## Local preview
 
