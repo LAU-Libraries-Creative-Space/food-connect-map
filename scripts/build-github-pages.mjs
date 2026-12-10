@@ -9,6 +9,11 @@ const base = '/' + suppliedBase.split('/').filter(Boolean).join('/') + '/';
 const basePath = base === '//' ? '/' : base;
 if (!/^\/(?:[A-Za-z0-9._~-]+\/)*$/.test(basePath) || basePath.split('/').some(p => p === '.' || p === '..')) throw Error('Use a URL path such as /laura-ngo-map/');
 
+const isFoodConnectProduction = process.env.GITHUB_REPOSITORY?.toLowerCase() === 'lau-libraries-creative-space/laura-ngo-map'
+  && process.env.GITHUB_REF === 'refs/heads/main' && basePath === '/laura-ngo-map/';
+// This public site token accepts events. Analytics reports require Cloudflare sign-in.
+const analyticsSnippet = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"001eba55e0f84e70bfe72eeedc313d95"}'></script>`;
+
 await import('./build.mjs');
 const target = path.join(root, 'github-pages');
 await fs.mkdir(target, {recursive: true});
@@ -48,6 +53,14 @@ const versionLinks=text=>{for(const [name,version]of versions)text=text.replaceA
 for(const name of names)await fs.writeFile(path.join(assets,versions.get(name)),versionLinks(await fs.readFile(path.join(assets,name),'utf8')));
 const indexFile=path.join(target,'index.html');
 await fs.writeFile(indexFile,versionLinks(await fs.readFile(indexFile,'utf8')));
+if (isFoodConnectProduction) {
+  for (const name of ['index.html', 'terms.html']) {
+    const file = path.join(target, name);
+    const html = await fs.readFile(file, 'utf8');
+    if (!html.includes('</body>')) throw Error(`Expected a closing body tag in ${name}`);
+    await fs.writeFile(file, html.replace('</body>', `${analyticsSnippet}\n</body>`));
+  }
+}
 await fs.writeFile(path.join(target,'build-info.json'),JSON.stringify({revision,basePath,main:versions.get('index-C_9D0gYg.js'),stylesheet:versions.get('index-iZUFSccV.css')}));
 await fs.writeFile(path.join(target, '.nojekyll'), '');
 const records = JSON.parse(await fs.readFile(path.join(target, 'data/ngos.json'), 'utf8'));
