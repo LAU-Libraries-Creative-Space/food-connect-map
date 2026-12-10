@@ -53,7 +53,7 @@ The requested update removes NGO-specific illustrations, fridge indicators and f
 
 Foundations wishing to be added can contact **[Nfs@lau.edu.lb](mailto:Nfs@lau.edu.lb)** through the listing-request section at the bottom of the app. The directory and NGO detail panels ask visitors to call the foundation directly for clarification.
 
-**Shared estimated visitor tracking is enabled.** A browser is counted once using browser storage; the “Refresh count” button only reads the shared total. Clearing browser data or using another browser may add another visit. Donation records are never used as visitor counts. See [visitor tracking](docs/visitor-tracking.md) for the service, privacy and accuracy details.
+Visitor analytics require a separate, signed-in dashboard. See [visitor tracking](docs/visitor-tracking.md).
 
 ## Collaboration and credits
 
