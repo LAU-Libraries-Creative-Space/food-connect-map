@@ -6,7 +6,7 @@
 
 <p align="center"><strong>LAU Libraries · Creative Space</strong><br>Interactive food-donation NGO map of Lebanon</p>
 
-<p align="center"><a href="https://lau-libraries-creative-space.github.io/laura-ngo-map/"><strong>Open the interactive review app</strong></a></p>
+<p align="center"><a href="https://lau-libraries-creative-space.github.io/food-connect-map/"><strong>Open the interactive review app</strong></a></p>
 
 ---
 
@@ -41,7 +41,7 @@ Contact the receiving NGO to confirm its location, current capacity, accepted fo
 
 ## Terms and responsibilities
 
-The directory notice and complete [Terms of Use and Disclaimer](https://lau-libraries-creative-space.github.io/laura-ngo-map/terms.html) use the supplied wording. LAU is an information provider only; listed NGOs are independent. The source document recommends LAU legal-office review of the final wording.
+The directory notice and complete [Terms of Use and Disclaimer](https://lau-libraries-creative-space.github.io/food-connect-map/terms.html) use the supplied wording. LAU is an information provider only; listed NGOs are independent. The source document recommends LAU legal-office review of the final wording.
 
 ## Current review scope
 
@@ -53,7 +53,7 @@ The requested update removes NGO-specific illustrations, fridge indicators and f
 
 Foundations wishing to be added can contact **[Nfs@lau.edu.lb](mailto:Nfs@lau.edu.lb)** through the listing-request section at the bottom of the app. The directory and NGO detail panels ask visitors to call the foundation directly for clarification.
 
-**Shared estimated visitor tracking is enabled.** A browser is counted once using browser storage; the “Refresh count” button only reads the shared total. Clearing browser data or using another browser may add another visit. Donation records are never used as visitor counts. See [visitor tracking](docs/visitor-tracking.md) for the service, privacy and accuracy details.
+Visitor analytics require a separate, signed-in dashboard. See [visitor tracking](docs/visitor-tracking.md).
 
 ## Collaboration and credits
 
@@ -79,7 +79,7 @@ The local preview opens at `http://127.0.0.1:47864/`. From a source checkout, bu
 Pushes to `main` run the GitHub Pages workflow. It reads the repository’s actual base path and publishes the static review build. For a manual build:
 
 ```sh
-npm run build:github -- /laura-ngo-map/
+npm run build:github -- /food-connect-map/
 ```
 
 See [GitHub publication details](DEPLOY-TO-GITHUB.md) for the workflow. Each Pages build publishes a content-versioned module graph so the app loads the updated scripts and styles. Street-map tiles require an internet connection; terrain, boundaries, NGO data and the LAU logo are bundled with the app.

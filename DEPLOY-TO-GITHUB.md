@@ -2,7 +2,7 @@
 
 GitHub stores the project and description. GitHub Pages publishes the interactive app so Dr. Rana can open a website link without downloading or running anything.
 
-Suggested repository name: `laura-ngo-map`.
+Suggested repository name: `food-connect-map`.
 
 Suggested repository description:
 
@@ -25,13 +25,13 @@ The supplied v1.2 map, its 63 NGO entries, terrain and street views, filters, co
 
 ## Visitor counter
 
-GitHub Pages serves static files and cannot run the Node.js visitor API. The Pages build now configures the public Abacus aggregate counter, with a browser-storage marker to avoid counting ordinary reloads more than once. Refreshing the displayed count sends a read-only request. No API secrets are embedded in the website. The Windows/server build continues using its same-origin visitor API. See [visitor tracking](docs/visitor-tracking.md) for configuration, verification and limitations.
+The Pages site publishes the NGO directory. Visitor analytics require a separate, signed-in dashboard. See [visitor tracking](docs/visitor-tracking.md).
 
 ## Build locally
 
 With Node.js 22.12 or newer:
 
-    node scripts/build-github-pages.mjs /laura-ngo-map/
+    node scripts/build-github-pages.mjs /food-connect-map/
 
 Static output is written to `github-pages/`. No npm install is needed because this version retains its supplied production bundles. Normal `npm run build` still builds the Windows/server version into `dist/`.
 
