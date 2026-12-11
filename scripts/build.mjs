@@ -1,9 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {validateDirectorySecurity} from './validate-directory-security.mjs';
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const source=path.join(root,'app-source'),destination=path.join(root,'dist');
 const data=JSON.parse(await fs.readFile(path.join(source,'data/ngos.json'),'utf8'));
+validateDirectorySecurity(data);
 const version=JSON.parse(await fs.readFile(path.join(source,'data/directory-version.json'),'utf8'));
 if(data.length!==version.activeCount||new Set(data.map(n=>n.id)).size!==version.activeCount||data.some(n=>!version.activeIds.includes(n.id)))throw Error('NGO records do not match the reviewed active directory');
 const main=await fs.readFile(path.join(source,'assets/index-C_9D0gYg.js'),'utf8');
