@@ -31,3 +31,12 @@ test('rejects unsafe directory URLs and malformed coordinates', () => {
   assert.throws(() => validateDirectorySecurity([{...record, lat:100}]), /Invalid coordinates/);
   assert.throws(() => validateDirectorySecurity([{...record, lng:'35'}]), /Invalid coordinates/);
 });
+
+test('rejects unsafe nested source links and alternate locations', () => {
+  assert.throws(() => validateDirectorySecurity([{...record, locationOptions:[{lat:33,lng:35,url:'javascript:void(0)'}]}]), /Unsafe locationOptions.url/);
+  assert.throws(() => validateDirectorySecurity([{...record, locationOptions:[{lat:33,lng:999,url:'https://example.org'}]}]), /Invalid coordinates/);
+  for (const key of ['officeHours','hoursResearch','donationHours']) {
+    assert.throws(() => validateDirectorySecurity([{...record, [key]:{sourceUrl:'data:text/html,invalid'}}]), /Unsafe/);
+  }
+  assert.doesNotThrow(() => validateDirectorySecurity([{...record, locationOptions:[{lat:33,lng:35,url:'https://example.org'}],donationHours:{sourceUrl:null}}]));
+});
