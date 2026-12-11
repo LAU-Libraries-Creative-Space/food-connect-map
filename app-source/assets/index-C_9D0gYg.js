@@ -10653,7 +10653,7 @@ function dt() {
           id: 'directory-notice-title',
           children: 'Important Notice'
         }), (0, j.jsx)('p', {
-          children: "This platform is an LAU initiative designed to facilitate connections between food donors and NGOs, promote responsible food donation practices, and support community engagement."
+          children: "This platform is an initiative by the Department of Nutrition and Food Science at LAU. It is designed to facilitate connections between food donors and NGOs, promote responsible food donation practices, and support community engagement."
         }), (0, j.jsx)('p', {
           children: "While LAU facilitates access to relevant information through this directory, donation arrangements are coordinated directly between donors and recipient NGOs, who remain responsible for ensuring that the collection, delivery, storage, handling, and distribution of donated food comply with applicable laws and food safety requirements. To ensure a smooth and successful donation experience, we encourage donors to connect directly with their selected NGO prior to making a donation."
         }), (0, j.jsx)('p', {
