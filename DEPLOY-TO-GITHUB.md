@@ -2,7 +2,7 @@
 
 GitHub stores the project and description. GitHub Pages publishes the interactive app so Dr. Rana can open a website link without downloading or running anything.
 
-Suggested repository name: `laura-ngo-map`.
+Suggested repository name: `food-connect-map`.
 
 Suggested repository description:
 
@@ -31,7 +31,7 @@ The Pages site publishes the NGO directory. Visitor analytics require a separate
 
 With Node.js 22.12 or newer:
 
-    node scripts/build-github-pages.mjs /laura-ngo-map/
+    node scripts/build-github-pages.mjs /food-connect-map/
 
 Static output is written to `github-pages/`. No npm install is needed because this version retains its supplied production bundles. Normal `npm run build` still builds the Windows/server version into `dist/`.
 
