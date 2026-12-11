@@ -1,0 +1,29 @@
+name: FoodConnect browser security
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build production-shaped Pages candidate
+        run: GITHUB_REF=refs/heads/main node scripts/build-github-pages.mjs /food-connect-map/
+      - name: Install isolated browser-test tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/foodconnect-browser" --ignore-scripts --no-audit --no-fund --save-exact playwright@1.58.2
+          "$RUNNER_TEMP/foodconnect-browser/node_modules/.bin/playwright" install chromium
+      - name: Test browser security and map rendering
+        run: |
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/foodconnect-browser/node_modules/playwright/index.mjs"
+          node scripts/browser-security-smoke.mjs

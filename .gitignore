@@ -6,5 +6,6 @@ github-pages/
 
 .local/
 .env
-.env.local
+.env.*
+!.env.example
 .vercel/
