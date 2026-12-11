@@ -4,13 +4,13 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const suppliedBase = process.argv[2] ?? process.env.BASE_PATH ?? '/laura-ngo-map/';
+const suppliedBase = process.argv[2] ?? process.env.BASE_PATH ?? '/food-connect-map/';
 const base = '/' + suppliedBase.split('/').filter(Boolean).join('/') + '/';
 const basePath = base === '//' ? '/' : base;
-if (!/^\/(?:[A-Za-z0-9._~-]+\/)*$/.test(basePath) || basePath.split('/').some(p => p === '.' || p === '..')) throw Error('Use a URL path such as /laura-ngo-map/');
+if (!/^\/(?:[A-Za-z0-9._~-]+\/)*$/.test(basePath) || basePath.split('/').some(p => p === '.' || p === '..')) throw Error('Use a URL path such as /food-connect-map/');
 
-const isFoodConnectProduction = process.env.GITHUB_REPOSITORY?.toLowerCase() === 'lau-libraries-creative-space/laura-ngo-map'
-  && process.env.GITHUB_REF === 'refs/heads/main' && basePath === '/laura-ngo-map/';
+const isFoodConnectProduction = process.env.GITHUB_REPOSITORY?.toLowerCase() === 'lau-libraries-creative-space/food-connect-map'
+  && process.env.GITHUB_REF === 'refs/heads/main' && basePath === '/food-connect-map/';
 // This public site token accepts events. Analytics reports require Cloudflare sign-in.
 const analyticsSnippet = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"001eba55e0f84e70bfe72eeedc313d95"}'></script>`;
 
