@@ -3,12 +3,16 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 
-// Pages uses a public aggregate counter; Windows/server builds use their own API.
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const suppliedBase = process.argv[2] ?? process.env.BASE_PATH ?? '/laura-ngo-map/';
+const suppliedBase = process.argv[2] ?? process.env.BASE_PATH ?? '/food-connect-map/';
 const base = '/' + suppliedBase.split('/').filter(Boolean).join('/') + '/';
 const basePath = base === '//' ? '/' : base;
-if (!/^\/(?:[A-Za-z0-9._~-]+\/)*$/.test(basePath) || basePath.split('/').some(p => p === '.' || p === '..')) throw Error('Use a URL path such as /laura-ngo-map/');
+if (!/^\/(?:[A-Za-z0-9._~-]+\/)*$/.test(basePath) || basePath.split('/').some(p => p === '.' || p === '..')) throw Error('Use a URL path such as /food-connect-map/');
+
+const isFoodConnectProduction = process.env.GITHUB_REPOSITORY?.toLowerCase() === 'lau-libraries-creative-space/food-connect-map'
+  && process.env.GITHUB_REF === 'refs/heads/main' && basePath === '/food-connect-map/';
+// This public site token accepts events. Analytics reports require Cloudflare sign-in.
+const analyticsSnippet = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"001eba55e0f84e70bfe72eeedc313d95"}'></script>`;
 
 await import('./build.mjs');
 const target = path.join(root, 'github-pages');
@@ -16,7 +20,10 @@ await fs.mkdir(target, {recursive: true});
 const actualRoot=await fs.realpath(root),actualTarget=await fs.realpath(target);
 if(path.dirname(actualTarget)!==actualRoot||path.basename(actualTarget)!=='github-pages')throw Error('Unsafe generated-output path');
 await fs.rm(actualTarget,{recursive:true,force:true});
-await fs.cp(path.join(root, 'dist'), target, {recursive: true});
+await fs.cp(path.join(root, 'dist'), target, {
+  recursive: true,
+  filter: source => path.basename(source) !== 'visitor-tracking.js'
+});
 async function transform(directory) {
   for (const entry of await fs.readdir(directory, {withFileTypes: true})) {
     const file = path.join(directory, entry.name);
@@ -30,7 +37,6 @@ async function transform(directory) {
       if (!source.includes(helper)) throw Error('Expected the original Vite preload helper');
       source = source.replace(helper, 'return ' + JSON.stringify(basePath) + ' + e;');
     }
-    if(entry.name==='index.html')source=source.replace('</head>','<meta name="laura-visitor-counter" content="abacus"><meta name="laura-visitor-namespace" content="lau-libraries-creative-space"><meta name="laura-visitor-key" content="laura-map-visitors-20261105"></head>');
     await fs.writeFile(file, source);
   }
 }
@@ -47,9 +53,17 @@ const versionLinks=text=>{for(const [name,version]of versions)text=text.replaceA
 for(const name of names)await fs.writeFile(path.join(assets,versions.get(name)),versionLinks(await fs.readFile(path.join(assets,name),'utf8')));
 const indexFile=path.join(target,'index.html');
 await fs.writeFile(indexFile,versionLinks(await fs.readFile(indexFile,'utf8')));
-await fs.writeFile(path.join(target,'build-info.json'),JSON.stringify({revision,basePath,main:versions.get('index-C_9D0gYg.js'),stylesheet:versions.get('index-iZUFSccV.css'),visitorClient:versions.get('visitor-tracking.js')}));
+if (isFoodConnectProduction) {
+  for (const name of ['index.html', 'terms.html']) {
+    const file = path.join(target, name);
+    const html = await fs.readFile(file, 'utf8');
+    if (!html.includes('</body>')) throw Error(`Expected a closing body tag in ${name}`);
+    await fs.writeFile(file, html.replace('</body>', `${analyticsSnippet}\n</body>`));
+  }
+}
+await fs.writeFile(path.join(target,'build-info.json'),JSON.stringify({revision,basePath,main:versions.get('index-C_9D0gYg.js'),stylesheet:versions.get('index-iZUFSccV.css')}));
 await fs.writeFile(path.join(target, '.nojekyll'), '');
 const records = JSON.parse(await fs.readFile(path.join(target, 'data/ngos.json'), 'utf8'));
 const version=JSON.parse(await fs.readFile(path.join(target,'data/directory-version.json'),'utf8'));
 if(records.length!==version.activeCount)throw Error('Missing active NGO data');
-console.log(`GitHub Pages review prepared at ${basePath}: ${records.length} NGOs, 3D atlas, street map and shared estimated visitor tracking.`);
+console.log(`GitHub Pages review prepared at ${basePath}: ${records.length} NGOs, 3D atlas, and street map.`);
