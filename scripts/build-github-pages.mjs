@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {addEntryIntegrity} from './pages-integrity.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const suppliedBase = process.argv[2] ?? process.env.BASE_PATH ?? '/food-connect-map/';
@@ -53,6 +54,7 @@ const versionLinks=text=>{for(const [name,version]of versions)text=text.replaceA
 for(const name of names)await fs.writeFile(path.join(assets,versions.get(name)),versionLinks(await fs.readFile(path.join(assets,name),'utf8')));
 const indexFile=path.join(target,'index.html');
 await fs.writeFile(indexFile,versionLinks(await fs.readFile(indexFile,'utf8')));
+await addEntryIntegrity(target, basePath, versions);
 if (isFoodConnectProduction) {
   for (const name of ['index.html', 'terms.html']) {
     const file = path.join(target, name);
