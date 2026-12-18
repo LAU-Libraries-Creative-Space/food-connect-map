@@ -10318,7 +10318,6 @@ function Be() {
     })]
   });
 }
-const DONATION_HOURS_LABEL = 'Donation hours · call to confirm';
 function needsHoursConfirmation({ donationHours: hours }, now) {
   if (!hours?.verified || hours.kind !== 'donation' || !hours.sourceUrl || !hours.verifiedAt) return true;
   const daysSinceVerification = (now - new Date(hours.verifiedAt + 'T00:00:00Z')) / 86400000;
@@ -10333,25 +10332,20 @@ function DonationReception({ ngo }) {
   const { officeHours } = ngo;
   return (0, j.jsxs)(`div`, {
     className: `receiving`,
-    children: [(0, j.jsx)(`h4`, {
-      children: `BEFORE YOU BRING YOUR DONATION`
-    }), (0, j.jsxs)(`div`, {
-      className: `receiving-status unknown`,
-      children: [(0, j.jsx)(ie, { size: 16 }), (0, j.jsx)(`b`, {
-        children: DONATION_HOURS_LABEL
-      })]
+    children: [(0, j.jsx)(`h3`, {
+      children: `Before you bring your donation`
+    }), (0, j.jsx)(`p`, {
+      children: `Call the NGO to confirm what food it can accept, when to bring it, and where to deliver it.`
     }), officeHours && (0, j.jsxs)(`div`, {
       className: `office-hours`,
-      children: [(0, j.jsx)(`span`, { children: officeHours.text }), (0, j.jsxs)(`small`, {
-        children: [`Donation reception may differ. `, officeHours.branchNote]
+      children: [(0, j.jsxs)(`span`, { children: [`Office hours: `, officeHours.text] }), officeHours.branchNote && (0, j.jsx)(`small`, {
+        children: officeHours.branchNote
       }), (0, j.jsxs)(`a`, {
         href: officeHours.sourceUrl,
         target: `_blank`,
         rel: `noreferrer`,
         children: [`Official source · checked `, officeHours.checkedAt, ` ↗`]
       })]
-    }), (0, j.jsx)(`p`, {
-      children: `Confirm the receiving window and food type directly before travelling.`
     })]
   });
 }
@@ -10460,7 +10454,7 @@ function dt() {
     [u, d] = (0, b.useState)(Le),
     [f, p] = (0, b.useState)(!1),
     [m, h] = (0, b.useState)(null),
-    [g, _] = (0, b.useState)(`atlas`),
+    [g, _] = (0, b.useState)(() => window.matchMedia('(max-width: 760px)').matches ? `map` : `atlas`),
     [v, y] = (0, b.useState)(null),
     [x, S] = (0, b.useState)(null),
     [te, ne] = (0, b.useState)(`all`),
@@ -10517,7 +10511,7 @@ function dt() {
       }) || e.locationLabel.localeCompare(t.locationLabel) || e.id - t.id), ie === `nearby` && x && t.sort((e, t) => e.distance - t.distance || e.name.localeCompare(t.name) || e.id - t.id), t;
     }, [e, i, o, f, u, x, te, ie, hoursOnly, We]),
     at = e => {
-      h(e), Ae(`map`);
+      h(e);
       let t = new URL(location.href);
       t.searchParams.set(`ngo`, e.id), history.replaceState({}, ``, t);
     },
@@ -10581,7 +10575,8 @@ function dt() {
         "aria-label": `FoodConnect home`,
         children: [(0, j.jsx)(ut, {}), (0, j.jsxs)(`span`, {
           children: [`FoodConnect`, (0, j.jsx)(`small`, {
-            children: `Share food. Waste less.`
+            className: `brand-initiative`,
+            children: `An initiative of the Department of Nutrition and Food Science`
           })]
         })]
       }), (0, j.jsxs)(`nav`, {
@@ -10664,11 +10659,26 @@ function dt() {
         })]
       }), (0, j.jsxs)(`section`, {
         id: `explore`,
-        className: `explorer`,
+        className: `explorer${m ? ` has-ngo-details` : ``}`,
         ref: Pe,
         "aria-label": `Explore food donation NGOs`,
-        children: [(0, j.jsxs)(`aside`, {
-          className: `sidebar ${A === `list` ? `mobile-active` : ``}`,
+        children: [!m && (0, j.jsxs)(`div`, {
+          className: `mobile-switch`,
+          role: `group`,
+          "aria-label": `Explore by map or list`,
+          children: [(0, j.jsxs)(`button`, {
+            className: A === `map` ? `active` : ``,
+            "aria-pressed": A === `map`,
+            onClick: () => Ae(`map`),
+            children: [(0, j.jsx)(he, {size: 16}), ` Explore map`]
+          }), (0, j.jsxs)(`button`, {
+            className: A === `list` ? `active` : ``,
+            "aria-pressed": A === `list`,
+            onClick: () => Ae(`list`),
+            children: [(0, j.jsx)(le, {size: 16}), ` NGO list (`, it.length, `)`]
+          })]
+        }), (0, j.jsxs)(`aside`, {
+          className: `sidebar ${A === `list` && !m ? `mobile-active` : ``}`,
           children: [(0, j.jsxs)(`div`, {
             className: `sidebar-head`,
             children: [(0, j.jsxs)(`div`, {
@@ -10861,9 +10871,6 @@ function dt() {
                       className: `distance`,
                       children: [`~`, e.distance.toFixed(1), ` km`]
                     })]
-                  }), (0, j.jsx)(`div`, {
-                    className: `card-receiving unknown`,
-                    children: DONATION_HOURS_LABEL
                   })]
                 }), (0, j.jsx)(C, {
                   size: 17,
@@ -10877,21 +10884,11 @@ function dt() {
                   size: 15,
                   fill: u.includes(e.id) ? `currentColor` : `none`
                 })
-              }), (0, j.jsx)('p', {
-                className: 'card-contact-reminder',
-                children: 'Contact this NGO before delivery to confirm acceptance and the exact location.'
               })]
             }, e.id))
-          }), (0, j.jsxs)(`div`, {
-            className: `sidebar-foot`,
-            children: [(0, j.jsx)(E, {
-              size: 13
-            }), (0, j.jsx)(`span`, {
-              children: `For clarification, please call the foundation you wish to contact.`
-            })]
           })]
         }), (0, j.jsxs)(`div`, {
-          className: `map-panel ${g === `atlas` ? `immersive` : ``} ${A === `map` ? `mobile-active` : ``}`,
+          className: `map-panel ${g === `atlas` ? `immersive` : ``} ${A === `map` || m ? `mobile-active` : ``}`,
           children: [(0, j.jsxs)(`div`, {
             className: `map-top`,
             children: [(0, j.jsxs)(`div`, {
@@ -10907,12 +10904,14 @@ function dt() {
               className: `mode-toggle`,
               children: [(0, j.jsxs)(`button`, {
                 className: g === `map` ? `active` : ``,
+                "aria-pressed": g === `map`,
                 onClick: () => _(`map`),
                 children: [(0, j.jsx)(he, {
                   size: 14
                 }), ` Map`]
               }), (0, j.jsxs)(`button`, {
                 className: g === `atlas` ? `active` : ``,
+                "aria-pressed": g === `atlas`,
                 onClick: () => _(`atlas`),
                 children: [(0, j.jsx)(w, {
                   size: 14
@@ -10984,30 +10983,7 @@ function dt() {
             onSave: () => rt(m.id),
             onClose: ot,
             onCopy: gt
-          })]
-        }), !m && (0, j.jsxs)(`div`, {
-          className: `mobile-switch`,
-          children: [(0, j.jsxs)(`button`, {
-            className: A === `map` ? `active` : ``,
-            onClick: () => Ae(`map`),
-            children: [(0, j.jsx)(he, {
-              size: 15
-            }), ` Map`]
-          }), (0, j.jsxs)(`button`, {
-            className: A === `list` ? `active` : ``,
-            onClick: () => Ae(`list`),
-            children: [(0, j.jsx)(le, {
-              size: 15
-            }), ` `, it.length, ` NGOs`]
-          })]
-        })]
-      }), (0, j.jsxs)(`div`, {
-        className: `atlas-caption`,
-        children: [(0, j.jsxs)(`span`, {
-          children: [(0, j.jsx)(`span`, {
-            className: `nfs-mark`,
-            children: `FoodConnect`
-          }), ` An initiative of the Department of Nutrition and Food Science`]
+          }, m.id)]
         })]
       }), (0, j.jsxs)(`section`, {
         id: `how-it-works`,
@@ -11229,9 +11205,6 @@ function ft({
       lang: `ar`,
       dir: `rtl`,
       children: e.nameAr
-    }), (0, j.jsxs)(`div`, {
-      className: "detail-status plain-status",
-      children: `Contact NGO to confirm acceptance`
     }), (0, j.jsx)(DonationReception, {
       ngo: e
     }), (0, j.jsxs)(`div`, {
@@ -11254,7 +11227,7 @@ function ft({
         children: [(0, j.jsx)(E, {
           size: 13
         }), A(e.precision)]
-      }), (0, j.jsx)(`p`, {
+      }), e.sourceNote && (0, j.jsx)(`p`, {
         className: `location-note`,
         children: e.sourceNote
       }), e.sourceUrl && (0, j.jsxs)(`a`, {
@@ -11265,6 +11238,16 @@ function ft({
         children: [`Location source `, (0, j.jsx)(se, {
           size: 11
         })]
+      }), e.locationOptions?.length > 1 && (0, j.jsxs)('div', {
+        className: 'alternate-locations',
+        children: [(0, j.jsx)('h4', {
+          children: 'Supplied locations'
+        }), ...e.locationOptions.map((place, index) => (0, j.jsx)('a', {
+          href: place.url,
+          target: '_blank',
+          rel: 'noreferrer',
+          children: 'Location ' + (index + 1)
+        }, place.url))]
       })]
     }), (0, j.jsxs)(`div`, {
       className: `detail-section`,
@@ -11297,19 +11280,6 @@ function ft({
         children: [`WhatsApp this NGO `, (0, j.jsx)(C, {
           size: 14
         })]
-      }), (0, j.jsx)(`p`, {
-        className: `call-note`,
-        children: 'Before delivery, contact this NGO directly to confirm that it is accepting donations, the accepted food types and conditions, its exact location and delivery arrangements. LAU does not arrange or oversee donations.'
-      }), (0, j.jsxs)(`details`, {
-        className: `original-contact`,
-        children: [(0, j.jsx)(`summary`, {
-          children: `Contact details and notes`
-        }), (0, j.jsx)(`p`, {
-          children: e.contact
-        }), e.notes && (0, j.jsx)(`p`, {
-          dir: `auto`,
-          children: e.notes
-        })]
       })]
     }), (0, j.jsxs)(`div`, {
       className: `detail-actions`,
@@ -11330,18 +11300,11 @@ function ft({
           size: 13
         }), ` Share this NGO`]
       })]
-    }), e.locationOptions?.length > 1 && (0, j.jsxs)('section', {
-      className: 'detail-section alternate-locations',
-      children: [(0, j.jsx)('h4', {
-        children: 'SUPPLIED LOCATIONS'
-      }), (0, j.jsx)('p', {
-        children: 'More than one location was supplied. Call the NGO to confirm which branch can receive your donation.'
-      }), ...e.locationOptions.map((place, index) => (0, j.jsx)('a', {
-        href: place.url,
-        target: '_blank',
-        rel: 'noreferrer',
-        children: 'Location ' + (index + 1)
-      }, place.url))]
+    }), (0, j.jsx)(`p`, {
+      className: `lau-disclaimer`,
+      children: (0, j.jsx)(`strong`, {
+        children: `LAU does not arrange or oversee donations.`
+      })
     })]
   });
 }
