@@ -11300,11 +11300,16 @@ function ft({
           size: 13
         }), ` Share this NGO`]
       })]
-    }), (0, j.jsx)(`p`, {
-      className: `lau-disclaimer`,
-      children: (0, j.jsx)(`strong`, {
-        children: `LAU does not arrange or oversee donations.`
-      })
+    }), (0, j.jsxs)(`div`, {
+      className: `donation-note`,
+      children: [(0, j.jsx)(`p`, {
+        children: `Before delivery, contact this NGO directly to confirm that it is accepting donations, the accepted food types and conditions, its exact location and delivery arrangements.`
+      }), (0, j.jsx)(`p`, {
+        className: `lau-disclaimer`,
+        children: (0, j.jsx)(`strong`, {
+          children: `LAU does not arrange or oversee donations.`
+        })
+      })]
     })]
   });
 }
