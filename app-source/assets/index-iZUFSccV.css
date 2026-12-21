@@ -93,18 +93,14 @@
 }
 .detail-panel .office-hours { margin-top: 12px; }
 .detail-panel .office-hours small { display: block; font-size: 14px; }
-.detail-panel .donation-note {
-  margin-top: 18px;
+.detail-panel .lau-disclaimer {
+  margin: 18px 0 0;
   padding-top: 12px;
   border-top: 1px solid #dce4d0;
-}
-.detail-panel .donation-note p {
-  margin: 0;
   color: #294637;
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.55;
 }
-.detail-panel .donation-note .lau-disclaimer { margin-top: 8px; }
 .detail-panel .location-note { color: #495e50; font-size: 14px; }
 .detail-panel > h2 { margin-top: 12px; }
 .detail-panel .address small,
