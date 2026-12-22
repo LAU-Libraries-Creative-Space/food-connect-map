@@ -10288,7 +10288,7 @@ function Be() {
       }), (0, j.jsx)(`strong`, {
         children: `Mr. Saad Salloum`
       }), (0, j.jsxs)(`p`, {
-        children: [`Lead Creative Space Supervisor`, (0, j.jsx)(`br`, {}), `University Librarian`]
+        children: `Lead Creative Space Supervisor`
       })]
     }), (0, j.jsxs)(`section`, {
       children: [(0, j.jsx)(`h3`, {
@@ -10296,7 +10296,7 @@ function Be() {
       }), (0, j.jsx)(`strong`, {
         children: `Mr. Hani Salem`
       }), (0, j.jsxs)(`p`, {
-        children: [`Lead Library Technologies & Innovation Manager`, (0, j.jsx)(`br`, {}), `University Librarian`]
+        children: [`Lead Library Technologies & Innovation Manager`, (0, j.jsx)(`br`, {}), `University Libraries`]
       })]
     }), (0, j.jsxs)(`section`, {
       children: [(0, j.jsx)(`h3`, {
