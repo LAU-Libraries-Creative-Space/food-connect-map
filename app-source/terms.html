@@ -8,7 +8,7 @@
 </head>
 <body>
   <main>
-    <nav><a href="./">Return to the NGO directory</a></nav>
+    <nav><a href="./?lang=en">Return to the NGO directory</a></nav>
     <h1>Terms</h1>
     <section id="platform-purpose">
       <h2>1. Purpose of the Platform</h2>
@@ -34,7 +34,46 @@
       <p>Each listed NGO is responsible for notifying LAU of any changes to its contact numbers, address, location, operating status, or other published information. Requests for updates or corrections should be sent to <a href="mailto:nfs@lau.edu.lb">nfs@lau.edu.lb</a>.</p>
       <p id="listing-requests">NGOs wishing to be added to the directory may also contact <a href="mailto:nfs@lau.edu.lb">nfs@lau.edu.lb</a>. Listing requests are subject to LAU&#x27;s review and do not establish any affiliation or partnership with the University.</p>
     </section>
-    <nav><a href="./">Return to the NGO directory</a></nav>
+    <nav><a href="./?lang=en">Return to the NGO directory</a></nav>
   </main>
+  <template id="arabic-terms">
+    <main lang="ar" dir="rtl">
+      <nav><a href="./?lang=ar">العودة إلى دليل الجمعيات</a></nav>
+      <h1>الشروط</h1>
+      <section id="platform-purpose">
+        <h2>١. هدف المنصّة</h2>
+        <p>هذا التطبيق دليل معلومات طوّرته الجامعة اللبنانية الأميركية (LAU) لمساعدة الأفراد والمؤسّسات في العثور على الجمعيات غير الحكومية التي قد تقبل التبرّعات الغذائية والتواصل معها. يقتصر دور الجامعة على توفير قائمة بالجمعيات وبيانات الاتصال المتاحة. لا تجمع الجامعة التبرّعات الغذائية ولا تستلمها أو تخزّنها أو تنقلها أو توزّعها أو تنسّقها أو تشرف عليها، وليست طرفًا في أيّ ترتيب بشأن التبرّع.</p>
+      </section>
+      <section id="donor-responsibilities">
+        <h2>٢. مسؤوليات المتبرّعين</h2>
+        <p>لتيسير عملية التبرّع، نشجّع المتبرّعين على التواصل مباشرةً مع الجمعية التي اختاروها قبل التبرّع من أجل:</p>
+        <ul>
+          <li>التأكّد من احتياجات الجمعية الحالية، وأنواع الطعام التي تقبل التبرّع بها، وكمياتها، وشروط قبولها.</li>
+          <li>تنسيق ترتيبات التسليم الأنسب، بما في ذلك المكان وساعات العمل.</li>
+          <li>التأكّد من أن الطعام المتبرَّع به يستوفي متطلّبات سلامة الغذاء المعمول بها.</li>
+        </ul>
+        <p>يسهّل الدليل التواصل بين المتبرّعين والجمعيات كي يتّفقوا مباشرةً على ترتيبات التبرّع وفقًا لاحتياجات كلّ طرف وإمكاناته.</p>
+      </section>
+      <section id="ngo-independence">
+        <h2>٣. استقلالية الجمعيات وعدم تزكيتها</h2>
+        <p>جميع الجمعيات المدرجة في هذه المنصّة كيانات مستقلّة ولا تتبع للجامعة اللبنانية الأميركية. لا يُعدّ إدراجها في الدليل تزكيةً أو توصيةً أو اعتمادًا أو شراكةً أو ضمانًا من الجامعة. ولا تفضّل الجامعة أيّ جمعية مدرجة على أخرى أو ترتّبها أو تروّج لها.</p>
+        <p>أُعدّ الدليل استنادًا إلى المعلومات التي قدّمتها الجمعيات المشاركة. وقد تتغيّر احتياجاتها وإمكاناتها التشغيلية وترتيبات قبول التبرّعات مع الوقت. لذلك نشجّع المتبرّعين على التواصل مباشرةً مع الجمعية التي اختاروها للحصول على أحدث المعلومات. وتتحمّل الجمعية المتلقّية وحدها مسؤولية استلام التبرّعات والتعامل معها وتوزيعها.</p>
+      </section>
+      <section id="ngo-information">
+        <h2>٤. مسؤولية تحديث معلومات الجمعيات</h2>
+        <p>تتحمّل كلّ جمعية مدرجة مسؤولية إبلاغ الجامعة بأيّ تغيير في أرقام الاتصال أو العنوان أو الموقع أو حالة العمل أو أيّ معلومات منشورة أخرى. تُرسَل طلبات التحديث أو التصحيح إلى <a href="mailto:nfs@lau.edu.lb" dir="ltr">nfs@lau.edu.lb</a>.</p>
+        <p id="listing-requests">يمكن للجمعيات التي ترغب في الانضمام إلى الدليل التواصل عبر البريد الإلكتروني <a href="mailto:nfs@lau.edu.lb" dir="ltr">nfs@lau.edu.lb</a>. تخضع طلبات الإدراج لمراجعة الجامعة ولا تنشئ أيّ انتساب إليها أو شراكة معها.</p>
+      </section>
+      <nav><a href="./?lang=ar">العودة إلى دليل الجمعيات</a></nav>
+    </main>
+  </template>
+  <script>
+    if (new URLSearchParams(location.search).get('lang') === 'ar') {
+      document.documentElement.lang = 'ar';
+      document.documentElement.dir = 'rtl';
+      document.title = 'الشروط | فود كونكت';
+      document.querySelector('main').replaceWith(document.querySelector('#arabic-terms').content.cloneNode(true));
+    }
+  </script>
 </body>
 </html>
