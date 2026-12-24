@@ -48,13 +48,13 @@
     "status": "Accept Food Donations",
     "notes": "",
     "pantryOnly": false,
-    "lat": 33.566315,
-    "lng": 35.388927,
-    "locationLabel": "Two supplied locations · confirm receiving branch",
-    "precision": "address",
-    "coordinateSourceUrl": "https://www.google.com/maps?q=33.5663150,35.3889270",
+    "lat": 33.88464,
+    "lng": 35.495,
+    "locationLabel": "Mousaitbeh, Beirut area",
+    "precision": "area",
+    "coordinateSourceUrl": "https://www.geonames.org/6275268/el-msaitbe.html",
     "sourceUrl": "https://lebanesefoodbank.org/assets/attachments/List-of-NGOs-2021.pdf",
-    "sourceNote": "Two locations were supplied. The map shows the first. The supplied pin differs from the original source area (Mousaitbeh, Beirut, Beirut).",
+    "sourceNote": "Approximate Beirut area from the directory. Confirm the receiving branch before delivery.",
     "researched": false,
     "researchDate": "2026-10-21",
     "donationHours": {
@@ -72,16 +72,12 @@
     "locationUpdatedAt": "2026-11-19",
     "locationOptions": [
       {
-        "lat": 33.566315,
-        "lng": 35.388927,
-        "url": "https://www.google.com/maps?q=33.5663150,35.3889270"
-      },
-      {
-        "lat": 33.561752,
-        "lng": 35.368084,
-        "url": "https://www.google.com/maps?q=33.5617520,35.3680840"
+        "lat": 33.88464,
+        "lng": 35.495,
+        "url": "https://www.google.com/maps?q=33.88464,35.495"
       }
-    ]
+    ],
+    "locationAr": "المصيطبة، بيروت"
   },
   {
     "id": 5,
@@ -576,13 +572,13 @@
     "status": "Accept Food Donations",
     "notes": "",
     "pantryOnly": false,
-    "lat": 33.8870256,
-    "lng": 35.545674,
-    "locationLabel": "Supplied pin · Bourj Hammoud (confirm branch)",
-    "precision": "address",
-    "coordinateSourceUrl": "https://www.google.com/maps?q=33.8870256,35.5456740",
-    "sourceUrl": "https://www.openstreetmap.org/node/7804690976",
-    "sourceNote": "The supplied pin differs from the original source area (Beit Chlala, Batroun, North).",
+    "lat": 34.224722,
+    "lng": 35.835833,
+    "locationLabel": "Beit Chlala, Batroun",
+    "precision": "town",
+    "coordinateSourceUrl": "https://geographic.org/geographic_names/name.php?c=lebanon&fid=3669&uni=-1161099",
+    "sourceUrl": "https://stvincentlb.org/north-ssvp-conferences/",
+    "sourceNote": "Approximate town reference. Call the NGO to confirm the receiving address.",
     "researched": false,
     "researchDate": "2026-10-21",
     "donationHours": {
@@ -600,11 +596,12 @@
     "locationUpdatedAt": "2026-11-19",
     "locationOptions": [
       {
-        "lat": 33.8870256,
-        "lng": 35.545674,
-        "url": "https://www.google.com/maps?q=33.8870256,35.5456740"
+        "lat": 34.224722,
+        "lng": 35.835833,
+        "url": "https://www.google.com/maps?q=34.224722,35.835833"
       }
-    ]
+    ],
+    "locationAr": "بيت شلالا، البترون"
   },
   {
     "id": 34,
@@ -956,11 +953,11 @@
     "pantryOnly": false,
     "lat": 33.4734484,
     "lng": 35.5092375,
-    "locationLabel": "Supplied pin · Nabatieh district (Zahrani address unresolved)",
-    "precision": "address",
+    "locationLabel": "Approximate area · Nabatieh / Zahrani",
+    "precision": "area",
     "coordinateSourceUrl": "https://www.google.com/maps?q=33.4734484,35.5092375",
     "sourceUrl": "https://lebanesefoodbank.org/assets/attachments/List-of-NGOs-2021.pdf",
-    "sourceNote": "",
+    "sourceNote": "Approximate area reference. The exact receiving address is unconfirmed.",
     "researched": false,
     "researchDate": "2026-10-21",
     "donationHours": {
@@ -982,7 +979,8 @@
         "lng": 35.5092375,
         "url": "https://www.google.com/maps?q=33.4734484,35.5092375"
       }
-    ]
+    ],
+    "locationAr": "النبطية / الزهراني"
   },
   {
     "id": 68,
@@ -996,13 +994,13 @@
     "status": "Accept Food Donations",
     "notes": "Tareq el bizri 76747160 (owner)",
     "pantryOnly": false,
-    "lat": 33.561314,
-    "lng": 35.3793061,
-    "locationLabel": "Supplied pin · Kfarhamam, Hasbaya",
-    "precision": "address",
-    "coordinateSourceUrl": "https://www.google.com/maps?q=33.5613140,35.3793061",
+    "lat": 33.34321,
+    "lng": 35.67746,
+    "locationLabel": "Kfarhamam, Hasbaya",
+    "precision": "town",
+    "coordinateSourceUrl": "https://tabarja-kfaryassine.gov.lb/municipalities-in-lebanon?page=11",
     "sourceUrl": "https://lebanesefoodbank.org/assets/attachments/List-of-NGOs-2021.pdf",
-    "sourceNote": "",
+    "sourceNote": "Approximate town reference. Call the NGO to confirm the receiving address.",
     "researched": false,
     "researchDate": "2026-10-21",
     "donationHours": {
@@ -1020,11 +1018,12 @@
     "locationUpdatedAt": "2026-11-19",
     "locationOptions": [
       {
-        "lat": 33.561314,
-        "lng": 35.3793061,
-        "url": "https://www.google.com/maps?q=33.5613140,35.3793061"
+        "lat": 33.34321,
+        "lng": 35.67746,
+        "url": "https://www.google.com/maps?q=33.34321,35.67746"
       }
-    ]
+    ],
+    "locationAr": "كفرحمام، حاصبيا"
   },
   {
     "id": 69,
@@ -1153,11 +1152,11 @@
     "pantryOnly": true,
     "lat": 33.8748207,
     "lng": 35.4823112,
-    "locationLabel": "Supplied pin · Beirut (confirm branch)",
-    "precision": "address",
+    "locationLabel": "Beirut registration area · confirm receiving branch",
+    "precision": "area",
     "coordinateSourceUrl": "https://www.google.com/maps?q=33.8748207,35.4823112",
-    "sourceUrl": "https://lebanesefoodbank.org/assets/attachments/List-of-NGOs-2021.pdf",
-    "sourceNote": "The supplied pin differs from the original source area (Marjayoun district (Jabal Amel regional pin), Nabatieh).",
+    "sourceUrl": "https://legallaw.ul.edu.lb/Law.aspx?lawId=198114",
+    "sourceNote": "The supplied pin points to Beirut, where the association is registered. Confirm whether donations are received there or in the Jabal Amel area.",
     "researched": false,
     "researchDate": "2026-10-21",
     "donationHours": {
@@ -1179,7 +1178,8 @@
         "lng": 35.4823112,
         "url": "https://www.google.com/maps?q=33.8748207,35.4823112"
       }
-    ]
+    ],
+    "locationAr": "منطقة المقرّ المسجّل في بيروت · تحقّق من الفرع"
   },
   {
     "id": 75,
@@ -1237,11 +1237,11 @@
     "pantryOnly": false,
     "lat": 33.9976985,
     "lng": 36.2007498,
-    "locationLabel": "Supplied pin · Baalbek / Hermel (Baalbek city pin)",
-    "precision": "address",
+    "locationLabel": "Baalbek city reference · confirm Baalbek or Hermel branch",
+    "precision": "town",
     "coordinateSourceUrl": "https://www.google.com/maps?q=33.9976985,36.2007498",
     "sourceUrl": "https://lebanesefoodbank.org/assets/attachments/List-of-NGOs-2021.pdf",
-    "sourceNote": "",
+    "sourceNote": "The map shows the Baalbek city reference. Confirm the receiving branch for Baalbek or Hermel.",
     "researched": false,
     "researchDate": "2026-10-21",
     "donationHours": {
@@ -1263,7 +1263,8 @@
         "lng": 36.2007498,
         "url": "https://www.google.com/maps?q=33.9976985,36.2007498"
       }
-    ]
+    ],
+    "locationAr": "موقع تقريبي لمدينة بعلبك · تحقّق من فرع بعلبك أو الهرمل"
   },
   {
     "id": 77,
@@ -1313,13 +1314,13 @@
     "status": "Accept Food Donations",
     "notes": "",
     "pantryOnly": false,
-    "lat": 33.887024,
-    "lng": 35.545677,
-    "locationLabel": "Supplied pin · Bourj Hammoud (confirm branch)",
-    "precision": "address",
-    "coordinateSourceUrl": "https://www.google.com/maps?q=33.8870240,35.5456770",
+    "lat": 33.84778,
+    "lng": 35.9025,
+    "locationLabel": "Zahle, Bekaa",
+    "precision": "town",
+    "coordinateSourceUrl": "https://www.openstreetmap.org/node/564377442",
     "sourceUrl": "https://stvincentlb.org/bekaa-ssvp-conferences/",
-    "sourceNote": "The supplied pin differs from the original source area (Zahle, Bekaa).",
+    "sourceNote": "Approximate town reference. Call the NGO to confirm the receiving address.",
     "researched": false,
     "researchDate": "2026-10-21",
     "donationHours": {
@@ -1337,11 +1338,12 @@
     "locationUpdatedAt": "2026-11-19",
     "locationOptions": [
       {
-        "lat": 33.887024,
-        "lng": 35.545677,
-        "url": "https://www.google.com/maps?q=33.8870240,35.5456770"
+        "lat": 33.84778,
+        "lng": 35.9025,
+        "url": "https://www.google.com/maps?q=33.84778,35.9025"
       }
-    ]
+    ],
+    "locationAr": "زحلة، البقاع"
   },
   {
     "id": 81,
@@ -1665,7 +1667,7 @@
     "id": 94,
     "row": 54,
     "region": "Mount Lebanon",
-    "district": "Aley",
+    "district": "Chouf",
     "nameAr": "الهلال الوطني اللبناني",
     "addressAr": "شحيم",
     "name": "Lebanese National Crescent Society",
@@ -1673,14 +1675,14 @@
     "status": "Accept Food Donations",
     "notes": "70 092 816 Mohamad Majzoub Hilal",
     "pantryOnly": false,
-    "lat": 33.887503,
-    "lng": 35.487115,
-    "locationLabel": "Supplied pin · Chhim",
-    "precision": "address",
+    "lat": 33.62305,
+    "lng": 35.48502,
+    "locationLabel": "Chhim, Chouf",
+    "precision": "town",
     "sourceUrl": "https://daleel-madani.org/civil-society-directory/lebanese-national-crescent-society",
-    "sourceNote": "",
+    "sourceNote": "Approximate town reference. Call the NGO to confirm the receiving address.",
     "researched": false,
-    "coordinateSourceUrl": "https://www.google.com/maps?q=33.8875030,35.4871150",
+    "coordinateSourceUrl": "https://tabarja-kfaryassine.gov.lb/municipalities-in-lebanon?page=5",
     "checkedAt": "2026-10-21",
     "geographicDistrict": "Chouf",
     "donationHours": {
@@ -1698,11 +1700,12 @@
     "locationUpdatedAt": "2026-11-19",
     "locationOptions": [
       {
-        "lat": 33.887503,
-        "lng": 35.487115,
-        "url": "https://www.google.com/maps?q=33.8875030,35.4871150"
+        "lat": 33.62305,
+        "lng": 35.48502,
+        "url": "https://www.google.com/maps?q=33.62305,35.48502"
       }
-    ]
+    ],
+    "locationAr": "شحيم، الشوف"
   },
   {
     "id": 95,
@@ -2228,14 +2231,14 @@
     "status": "Accept Food Donations",
     "notes": "",
     "pantryOnly": false,
-    "lat": 33.972542,
-    "lng": 35.618923,
-    "locationLabel": "Supplied pin · Adma · Jounieh",
-    "precision": "address",
+    "lat": 34.023,
+    "lng": 35.647,
+    "locationLabel": "Adma, Kesrouan",
+    "precision": "town",
     "sourceUrl": "https://nominatim.openstreetmap.org/search?q=Adma%2C+Lebanon&format=json&limit=3&countrycodes=lb",
-    "sourceNote": "",
+    "sourceNote": "Approximate town reference. Call the NGO to confirm the receiving address.",
     "researched": false,
-    "coordinateSourceUrl": "https://www.google.com/maps?q=33.9725420,35.6189230",
+    "coordinateSourceUrl": "https://openadmindata.org/lb/cadastres/adma-oua-dafine-25156/",
     "checkedAt": "2026-10-21",
     "donationHours": {
       "kind": "donation",
@@ -2252,11 +2255,12 @@
     "locationUpdatedAt": "2026-11-19",
     "locationOptions": [
       {
-        "lat": 33.972542,
-        "lng": 35.618923,
-        "url": "https://www.google.com/maps?q=33.9725420,35.6189230"
+        "lat": 34.023,
+        "lng": 35.647,
+        "url": "https://www.google.com/maps?q=34.023,35.647"
       }
-    ]
+    ],
+    "locationAr": "أدما، كسروان"
   },
   {
     "id": 139,
@@ -2270,14 +2274,14 @@
     "status": "Accept Food Donations",
     "notes": "",
     "pantryOnly": false,
-    "lat": 33.886978,
-    "lng": 35.545605,
-    "locationLabel": "Supplied pin · Bourj Hammoud (confirm branch)",
-    "precision": "address",
-    "sourceUrl": "https://stvincentlb.org/september-22-post-2/",
-    "sourceNote": "The supplied pin differs from the original source area (Zouk Mikael, Mount Lebanon).",
+    "lat": 33.97013,
+    "lng": 35.6214,
+    "locationLabel": "Zouk Mikael, Kesrouan",
+    "precision": "town",
+    "sourceUrl": "https://stvincentlb.org/kesrwen-ssvp-conferences/",
+    "sourceNote": "Approximate town reference. Call the NGO to confirm the receiving address.",
     "researched": false,
-    "coordinateSourceUrl": "https://www.google.com/maps?q=33.8869780,35.5456050",
+    "coordinateSourceUrl": "https://www.openstreetmap.org/node/4771265938",
     "checkedAt": "2026-10-21",
     "donationHours": {
       "kind": "donation",
@@ -2294,11 +2298,12 @@
     "locationUpdatedAt": "2026-11-19",
     "locationOptions": [
       {
-        "lat": 33.886978,
-        "lng": 35.545605,
-        "url": "https://www.google.com/maps?q=33.8869780,35.5456050"
+        "lat": 33.97013,
+        "lng": 35.6214,
+        "url": "https://www.google.com/maps?q=33.97013,35.6214"
       }
-    ]
+    ],
+    "locationAr": "ذوق مكايل، كسروان"
   },
   {
     "id": 141,
@@ -2312,14 +2317,14 @@
     "status": "Accept Food Donations",
     "notes": "",
     "pantryOnly": false,
-    "lat": 33.979805,
-    "lng": 35.6223984,
-    "locationLabel": "Supplied pin · Ballouneh",
-    "precision": "address",
+    "lat": 33.952,
+    "lng": 35.672,
+    "locationLabel": "Ballouneh, Kesrouan",
+    "precision": "town",
     "sourceUrl": "https://lebanon.unfpa.org/sites/default/files/pub-pdf/UNFPA-Tanseeq-1-Newsletter-English.pdf",
-    "sourceNote": "",
+    "sourceNote": "Approximate town reference. Call the NGO to confirm the receiving address.",
     "researched": false,
-    "coordinateSourceUrl": "https://www.google.com/maps?q=33.9798050,35.6223984",
+    "coordinateSourceUrl": "https://openadmindata.org/lb/cadastres/balloune-25221/",
     "checkedAt": "2026-10-21",
     "donationHours": {
       "kind": "donation",
@@ -2336,11 +2341,12 @@
     "locationUpdatedAt": "2026-11-19",
     "locationOptions": [
       {
-        "lat": 33.979805,
-        "lng": 35.6223984,
-        "url": "https://www.google.com/maps?q=33.9798050,35.6223984"
+        "lat": 33.952,
+        "lng": 35.672,
+        "url": "https://www.google.com/maps?q=33.952,35.672"
       }
-    ]
+    ],
+    "locationAr": "بلّونة، كسروان"
   },
   {
     "id": 142,
