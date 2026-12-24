@@ -1,3 +1,4 @@
+import { translator, ngoName } from './foodconnect-language.js';
 import {clusterStep,updateClusterBadges,drawClusterBadge} from './atlas-markers.js';
 import {attachPinInteraction,nearestProjectedPin} from './pin-interaction.js';
 import { a as e, c as t, i as n, l as r, n as i, o as a, r as o, s, t as c, u as l } from "./index-C_9D0gYg.js";
@@ -17334,8 +17335,10 @@ function iu({
   resetKey: l,
   onError: v,
   origin: y,
-  onNearby: b
+  onNearby: b,
+  language = "en"
 }) {
+  const tr = translator(language);
   let x = (0, _.useRef)(),
     S = (0, _.useRef)(),
     C = (0, _.useRef)(),
@@ -17505,8 +17508,8 @@ function iu({
             // Accessible buttons are off the visual map; names appear on activation only.
             const button=document.createElement('button');button.type='button';
             button.className='atlas-accessible-pin';
-            button.textContent=items.length>1?items.length+' foundations in this area':items[0].name;
-            button.setAttribute('aria-label',items.length>1?'View '+items.length+' foundations in this area':'View '+items[0].name);
+            button.textContent=items.length > 1 ? tr("{count} foundations in this area", {count: items.length}) : ngoName(items[0], language);
+            button.setAttribute('aria-label',items.length > 1 ? tr("View {count} foundations in this area", {count: items.length}) : tr("View {name}", {name: ngoName(items[0], language)}));
             button.onclick=()=>{items.length===1?w.current.onSelect(items[0]):M(items);};S.current.append(button);
             oe.list.push({ngos:items,ring,active,group,badge,badgePixels:innerWidth<760?36:30,point:new K(px,height+stemHeight,pz),viewPoint:new K()});
           }
@@ -17674,7 +17677,7 @@ function iu({
       className: `atlas-loading`,
       children: [(0, $.jsx)(a, {
         className: `spin`
-      }), `Shaping Lebanon’s mountains…`]
+      }), tr(`Shaping Lebanon’s mountains…`)]
     }), (0, $.jsx)(`div`, {
       className: `atlas-keyboard-pins`,
       ref: S
@@ -17682,26 +17685,26 @@ function iu({
       className: `atlas-controls`,
       children: [(0, $.jsx)(`button`, {
         onClick: () => ie(.78),
-        "aria-label": `Zoom in on 3D atlas`,
+        "aria-label": tr(`Zoom in on 3D atlas`),
         children: (0, $.jsx)(o, {
           size: 16
         })
       }), (0, $.jsx)(`button`, {
         onClick: () => ie(1.25),
-        "aria-label": `Zoom out on 3D atlas`,
+        "aria-label": tr(`Zoom out on 3D atlas`),
         children: (0, $.jsx)(u, {
           size: 16
         })
       }), (0, $.jsx)(`button`, {
         onClick: ne,
-        "aria-label": `Reset 3D atlas camera`,
+        "aria-label": tr(`Reset 3D atlas camera`),
         children: (0, $.jsx)(m, {
           size: 15
         })
       }), (0, $.jsx)(`button`, {
         className: D ? `is-saved` : ``,
         onClick: () => O(!D),
-        "aria-label": D ? `Stop cinematic orbit` : `Start cinematic orbit`,
+        "aria-label": D ? tr(`Stop cinematic orbit`) : tr(`Start cinematic orbit`),
         "aria-pressed": D,
         children: (0, $.jsx)(p, {
           size: 16
@@ -17709,25 +17712,25 @@ function iu({
       })]
     }), (0, $.jsxs)(`div`, {
       className: `atlas-time`,
-      "aria-label": `Atlas lighting`,
+      "aria-label": tr(`Atlas lighting`),
       children: [(0, $.jsx)(`button`, {
         className: k === `day` ? `active` : ``,
         onClick: () => A(`day`),
-        "aria-label": `Daylight`,
+        "aria-label": tr(`Daylight`),
         children: (0, $.jsx)(h, {
           size: 12
         })
       }), (0, $.jsx)(`button`, {
         className: k === `gold` ? `active` : ``,
         onClick: () => A(`gold`),
-        "aria-label": `Golden hour`,
+        "aria-label": tr(`Golden hour`),
         children: (0, $.jsx)(g, {
           size: 12
         })
       }), (0, $.jsx)(`button`, {
         className: k === `night` ? `active` : ``,
         onClick: () => A(`night`),
-        "aria-label": `Moonlight`,
+        "aria-label": tr(`Moonlight`),
         children: (0, $.jsx)(d, {
           size: 12
         })
@@ -17735,27 +17738,27 @@ function iu({
     }), (0, $.jsxs)(`div`, {
       className: `atlas-editorial`,
       children: [(0, $.jsx)(`span`, {
-        children: `THE FOOD DONATION LANDSCAPE`
+        children: tr(`THE FOOD DONATION LANDSCAPE`)
       })]
     }), (0, $.jsxs)(`div`, {
       className: `atlas-journey`,
-      "aria-label": `Explore the atlas`,
+      "aria-label": tr(`Explore the atlas`),
       children: [(0, $.jsx)(`span`, {
-        children: `EXPLORE A LITTLE CLOSER`
+        children: tr(`EXPLORE A LITTLE CLOSER`)
       }), (0, $.jsxs)(`div`, {
         children: [(0, $.jsxs)(`button`, {
           onClick: () => re(35.51, 33.89),
-          children: [`Beirut & coast `, (0, $.jsx)(s, {
+          children: [tr(`Beirut & coast `), (0, $.jsx)(s, {
             size: 12
           })]
         }), (0, $.jsxs)(`button`, {
           onClick: () => re(35.9, 33.85),
-          children: [`The Bekaa `, (0, $.jsx)(s, {
+          children: [tr(`The Bekaa `), (0, $.jsx)(s, {
             size: 12
           })]
         }), (0, $.jsxs)(`button`, {
           onClick: () => re(35.91, 34.4),
-          children: [`The North `, (0, $.jsx)(s, {
+          children: [tr(`The North `), (0, $.jsx)(s, {
             size: 12
           })]
         })]
@@ -17764,19 +17767,19 @@ function iu({
         onClick: b,
         children: [(0, $.jsx)(n, {
           size: 12
-        }), ` Find a place near me`]
+        }), tr(` Find a place near me`)]
       })]
     }), (0, $.jsxs)(`div`, {
       className: `atlas-instructions`,
       children: [(0, $.jsx)(f, {
         size: 11
-      }), ` Drag to orbit · pinch or scroll to zoom · tap a pin`]
+      }), tr(` Drag to orbit · pinch or scroll to zoom · tap a pin`)]
     }), (0, $.jsx)(`a`, {
       className: `atlas-credit`,
       href: `https://www.mapzen.com/rights/`,
       target: `_blank`,
       rel: `noreferrer`,
-      children: `Terrain: Mapzen/Tilezen · USGS · NOAA | Boundaries: geoBoundaries`
+      children: tr(`Terrain: Mapzen/Tilezen · USGS · NOAA | Boundaries: geoBoundaries`)
     }), j && (0, $.jsxs)(`section`, {
       className: `atlas-tooltip`,
       ref: clusterPanel,
@@ -17787,20 +17790,20 @@ function iu({
         className: `atlas-cluster-header`,
         children: [(0, $.jsxs)(`strong`, {
           id: `atlas-cluster-title`,
-          children: [j.length, ` foundations in this area`]
+          children: tr("{count} foundations in this area", {count: j.length})
         }), (0, $.jsx)(`button`, {
           type: `button`,
-          "aria-label": `Close area NGOs`,
+          "aria-label": tr(`Close area NGOs`),
           onClick: () => M(null),
           children: (0, $.jsx)(i, {size: 20})
         })]
-      }), (0, $.jsx)(`p`, {className: `atlas-cluster-hint`, children: `Choose a foundation to see its details.`}),
+      }), (0, $.jsx)(`p`, {className: `atlas-cluster-hint`, children: tr(`Choose a foundation to see its details.`)}),
       (0, $.jsx)(`div`, {
         className: `atlas-cluster-list`,
         children: j.map(e => (0, $.jsx)(`button`, {
           type: `button`,
           onClick: () => { c(e), M(null); },
-          children: e.name
+          children: ngoName(e, language)
         }, e.id))
       })]
     })]

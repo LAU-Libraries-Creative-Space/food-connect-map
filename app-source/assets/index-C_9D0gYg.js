@@ -1,3 +1,4 @@
+import { getLanguage, applyLanguage, translator, ngoName, ngoLocation, termsUrl } from './foodconnect-language.js';
 import { findCurrentLocation, locationErrorMessage } from './geolocation.js';
 const __vite__mapDeps = (i, m = __vite__mapDeps, d = m.f || (m.f = ["assets/MapView-CtthpP00.js", "assets/MapView-qvkd0SPb.css"])) => i.map(i => d[i]);
 var e = Object.create,
@@ -10176,7 +10177,7 @@ Error generating stack: ` + e.message + `
     town: `Approximate town`,
     region: `Approximate region`
   })[e] || `Approximate location`,
-  Oe = e => String(e || ``).normalize(`NFD`).replace(/[\u0300-\u036f\u064b-\u065f]/g, ``).replace(/[أإآ]/g, `ا`).replace(/ى/g, `ي`).toLowerCase(),
+  Oe = e => String(e || ``).normalize(`NFD`).replace(/[\u0300-\u036f\u0640\u064b-\u065f]/g, ``).replace(/[أإآ]/g, `ا`).replace(/[ىی]/g, `ي`).toLowerCase(),
   ke = (e, t) => {
     let n = Math.PI / 180,
       r = (t[1] - e[1]) * n,
@@ -10191,8 +10192,9 @@ function Ae(e) {
     number: `+961${e.replace(/^0/, ``)}`
   }));
 }
-function je(e) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${e.name}, ${e.locationLabel}, Lebanon`)}`;
+function je(ngo) {
+  const coordinates = `${ngo.lat},${ngo.lng}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coordinates)}`;
 }
 function Me(e, t, n = `text/plain;charset=utf-8`) {
   let r = URL.createObjectURL(new Blob([e], {
@@ -10229,122 +10231,115 @@ var Le = () => {
     t.exports = Re();
   }),
   j = ze();
-function Be() {
+function Be({ tr }) {
   return (0, j.jsxs)(`div`, {
     className: `laura-credits`,
     children: [(0, j.jsx)(`img`, {
       className: `lau-logo`,
       src: `/assets/lau-logo.png`,
-      alt: `Lebanese American University`
+      alt: tr(`Lebanese American University`)
     }), (0, j.jsx)(`div`, {
       className: `credits-kicker`,
-      children: `UNIVERSITY LIBRARIES · CREATIVE SPACE`
+      children: tr(`UNIVERSITY LIBRARIES · CREATIVE SPACE`)
     }), (0, j.jsxs)(`h2`, {
-      children: [`Food`, (0, j.jsx)(`em`, {
-        children: `Connect`
-      })]
+      children: tr("FoodConnect")
     }), (0, j.jsx)(`p`, {
       className: `credits-intro`,
-      children: `Share more. Waste less.`
+      children: tr(`Share more. Waste less.`)
     }), (0, j.jsxs)(`section`, {
       children: [(0, j.jsx)(`h3`, {
-        children: `Initiated in Collaboration With`
+        children: tr(`Initiated in Collaboration With`)
       }), (0, j.jsx)(`strong`, {
-        children: `Dr. Rana Rizk`
+        children: tr(`Dr. Rana Rizk`)
       }), (0, j.jsxs)(`p`, {
-         children: [`Assistant Professor of Nutrition`, (0, j.jsx)(`br`, {}), `Department of Nutrition and Food Science`]
+         children: [tr(`Assistant Professor of Nutrition`), (0, j.jsx)(`br`, {}), tr(`Department of Nutrition and Food Science`)]
       }), (0, j.jsx)(`a`, {
         className: `source-link`,
         href: `https://soas.lau.edu.lb/about/people/rana-rizk.php`,
         target: `_blank`,
         rel: `noreferrer`,
-        children: `Official LAU profile ↗`
+        children: tr(`Official LAU profile ↗`)
       })]
     }), (0, j.jsxs)(`section`, {
       children: [(0, j.jsx)(`h3`, {
-        children: `In Collaboration With`
+        children: tr(`In Collaboration With`)
       }), (0, j.jsx)(`strong`, {
-        children: `Professor Hussein F. Hassan`
+        children: tr(`Professor Hussein F. Hassan`)
       }), (0, j.jsx)(`p`, {
-        children: `Department of Nutrition and Food Science`
+        children: tr(`Department of Nutrition and Food Science`)
       }), (0, j.jsx)(`a`, {
         className: `source-link`,
         href: `https://soas.lau.edu.lb/about/people/hussein-hassan.php`,
         target: `_blank`,
         rel: `noreferrer`,
-        children: `Official LAU profile ↗`
+        children: tr(`Official LAU profile ↗`)
       })]
     }), (0, j.jsxs)(`section`, {
       children: [(0, j.jsx)(`h3`, {
-        children: `Application Design, Development & Implementation`
+        children: tr(`Application Design, Development & Implementation`)
       }), (0, j.jsx)(`strong`, {
-        children: `Mr. Mohammad Al Touka`
+        children: tr(`Mr. Mohammad Al Touka`)
       }), (0, j.jsxs)(`p`, {
-        children: [`Creative Space Lab Assistant`, (0, j.jsx)(`br`, {}), `Department of Computer Science and Mathematics`]
+        children: [tr(`Creative Space Lab Assistant`), (0, j.jsx)(`br`, {}), tr(`Department of Computer Science and Mathematics`)]
       })]
     }), (0, j.jsxs)(`section`, {
       children: [(0, j.jsx)(`h3`, {
-        children: `Concept Design, Creative Direction & Workflow Development`
+        children: tr(`Concept Design, Creative Direction & Workflow Development`)
       }), (0, j.jsx)(`strong`, {
-        children: `Mr. Saad Salloum`
+        children: tr(`Mr. Saad Salloum`)
       }), (0, j.jsxs)(`p`, {
-        children: `Lead Creative Space Supervisor`
+        children: tr(`Lead Creative Space Supervisor`)
       })]
     }), (0, j.jsxs)(`section`, {
       children: [(0, j.jsx)(`h3`, {
-        children: `Under the Leadership of`
+        children: tr(`Under the Leadership of`)
       }), (0, j.jsx)(`strong`, {
-        children: `Mr. Hani Salem`
+        children: tr(`Mr. Hani Salem`)
       }), (0, j.jsxs)(`p`, {
-        children: [`Lead Library Technologies & Innovation Manager`, (0, j.jsx)(`br`, {}), `University Libraries`]
+        children: [tr(`Lead Library Technologies & Innovation Manager`), (0, j.jsx)(`br`, {}), tr(`University Libraries`)]
       })]
     }), (0, j.jsxs)(`section`, {
       children: [(0, j.jsx)(`h3`, {
-        children: `With Appreciation for the Institutional Support of`
+        children: tr(`With Appreciation for the Institutional Support of`)
       }), (0, j.jsx)(`strong`, {
-        children: `Professor Jordan Srour`
+        children: tr(`Professor Jordan Srour`)
       }), (0, j.jsx)(`p`, {
-        children: `Professor and Assistant Provost of Educational Resources and Innovation`
+        children: tr(`Professor and Assistant Provost of Educational Resources and Innovation`)
       })]
     }), (0, j.jsxs)(`div`, {
       className: `credits-footer`,
       children: [(0, j.jsx)(`strong`, {
-        children: `LAU Libraries – Creative Space`
+        children: tr(`LAU Libraries – Creative Space`)
       }), (0, j.jsx)(`p`, {
-        children: `Lebanese American University`
+        children: tr(`Lebanese American University`)
       }), (0, j.jsx)(`small`, {
-        children: `© 2026 Lebanese American University. All Rights Reserved.`
+        children: tr(`© 2026 Lebanese American University. All Rights Reserved.`)
       })]
     })]
   });
-}
-function needsHoursConfirmation({ donationHours: hours }, now) {
-  if (!hours?.verified || hours.kind !== 'donation' || !hours.sourceUrl || !hours.verifiedAt) return true;
-  const daysSinceVerification = (now - new Date(hours.verifiedAt + 'T00:00:00Z')) / 86400000;
-  return !Number.isFinite(daysSinceVerification) || daysSinceVerification > 90 || daysSinceVerification < -1;
 }
 function Ze(e) {
   if (e.whatsapp) return e.whatsapp;
   let t = (e.contact || ``).match(/(\d{2}[ -]?\d{3}[ -]?\d{3})\s*\(whatsapp\)/i);
   return t ? `961` + t[1].replace(/\D/g, ``).replace(/^0/, ``) : null;
 }
-function DonationReception({ ngo }) {
+function DonationReception({ ngo, tr }) {
   const { officeHours } = ngo;
   return (0, j.jsxs)(`div`, {
     className: `receiving`,
     children: [(0, j.jsx)(`h3`, {
-      children: `Before you bring your donation`
+      children: tr(`Before you bring your donation`)
     }), (0, j.jsx)(`p`, {
-      children: `Call the NGO to confirm what food it can accept, when to bring it, and where to deliver it.`
+      children: tr(`Call the NGO to confirm what food it can accept, when to bring it, and where to deliver it.`)
     }), officeHours && (0, j.jsxs)(`div`, {
       className: `office-hours`,
-      children: [(0, j.jsxs)(`span`, { children: [`Office hours: `, officeHours.text] }), officeHours.branchNote && (0, j.jsx)(`small`, {
-        children: officeHours.branchNote
+      children: [(0, j.jsxs)(`span`, { children: [tr(`Office hours: `), tr(officeHours.text)] }), officeHours.branchNote && (0, j.jsx)(`small`, {
+        children: tr(officeHours.branchNote)
       }), (0, j.jsxs)(`a`, {
         href: officeHours.sourceUrl,
         target: `_blank`,
         rel: `noreferrer`,
-        children: [`Official source · checked `, officeHours.checkedAt, ` ↗`]
+        children: [tr(`Official source · checked `), officeHours.checkedAt, ` ↗`]
       })]
     })]
   });
@@ -10446,7 +10441,25 @@ function ut({
     })]
   });
 }
+const donationSteps = [
+  ['Find an NGO', 'Search by name or town, or use the map to see who is near you.'],
+  ['Call first', 'Ask what food they can accept, how much, and when to bring it.'],
+  ['Share it safely', 'Agree with the NGO on the delivery details.']
+];
+
 function dt() {
+  const [language, setLanguage] = (0, b.useState)(getLanguage);
+  const tr = translator(language);
+  (0, b.useEffect)(() => applyLanguage(language), [language]);
+
+  function toggleLanguage() {
+    const next = language === 'en' ? 'ar' : 'en';
+    const url = new URL(location.href);
+    if (next === 'ar') url.searchParams.set('lang', 'ar');
+    else url.searchParams.delete('lang');
+    history.replaceState(history.state, '', url);
+    setLanguage(next);
+  }
   let [e, t] = (0, b.useState)([]),
     [n, r] = (0, b.useState)(!1),
     [i, a] = (0, b.useState)(``),
@@ -10462,13 +10475,10 @@ function dt() {
     [se, pe] = (0, b.useState)(``),
     [_e, be] = (0, b.useState)(``),
     [D, O] = (0, b.useState)(!1),
-    [Ee, k] = (0, b.useState)(!1),
     [A, Ae] = (0, b.useState)(`map`),
     [je, Ne] = (0, b.useState)(0),
     Pe = (0, b.useRef)(),
-    locationRequest = (0, b.useRef)(null),
-    [hoursOnly, setHoursOnly] = (0, b.useState)(false),
-    [We, Ge] = (0, b.useState)(() => new Date());
+    locationRequest = (0, b.useRef)(null);
   (0, b.useEffect)(() => {
     if (v !== `nearby`) {
       locationRequest.current?.abort();
@@ -10477,10 +10487,6 @@ function dt() {
     }
     return () => locationRequest.current?.abort();
   }, [v]);
-  (0, b.useEffect)(() => {
-    const timer = setInterval(() => Ge(new Date()), 60000);
-    return () => clearInterval(timer);
-  }, []);
   (0, b.useEffect)(() => {
     fetch(`/data/ngos.json`).then(e => {
       if (!e.ok) throw Error();
@@ -10502,14 +10508,14 @@ function dt() {
   let nt = e => pe(e),
     rt = e => d(t => t.includes(e) ? t.filter(t => t !== e) : [...t, e]),
     it = (0, b.useMemo)(() => {
-      let t = e.filter(e => (!hoursOnly || needsHoursConfirmation(e, We)) && (o === `all` || e.region === o) && (!f || u.includes(e.id)) && (!i || Oe([e.name, e.nameAr, e.district, e.region, e.locationLabel, e.addressAr].join(` `)).includes(Oe(i))));
+      let t = e.filter(e => (o === `all` || e.region === o) && (!f || u.includes(e.id)) && (!i || Oe([e.name, e.nameAr, e.district, e.region, translator('ar')(e.region), e.locationLabel, e.locationAr, e.addressAr].join(` `)).includes(Oe(i))));
       return t = t.map(e => ({
         ...e,
         distance: x ? ke(x.coords, [e.lng, e.lat]) : null
-      })), x && te !== `all` && (t = t.filter(e => e.distance <= Number(te))), ie === `name` && t.sort((e, t) => e.name.localeCompare(t.name, `en`, {
+      })), x && te !== `all` && (t = t.filter(e => e.distance <= Number(te))), ie === `name` && t.sort((e, t) => ngoName(e, language).localeCompare(ngoName(t, language), language, {
         sensitivity: `base`
-      }) || e.locationLabel.localeCompare(t.locationLabel) || e.id - t.id), ie === `nearby` && x && t.sort((e, t) => e.distance - t.distance || e.name.localeCompare(t.name) || e.id - t.id), t;
-    }, [e, i, o, f, u, x, te, ie, hoursOnly, We]),
+      }) || e.locationLabel.localeCompare(t.locationLabel) || e.id - t.id), ie === `nearby` && x && t.sort((e, t) => e.distance - t.distance || ngoName(e, language).localeCompare(ngoName(t, language), language) || e.id - t.id), t;
+    }, [e, i, o, f, u, x, te, ie, language]),
     at = e => {
       h(e);
       let t = new URL(location.href);
@@ -10524,7 +10530,7 @@ function dt() {
     e.length && m && !it.some(e => e.id === m.id) && ot();
   }, [it, m, e.length]);
   let st = () => {
-      s(`all`), a(``), p(!1), ne(`all`), S(null), ae(`name`), setHoursOnly(false), k(!1), ot(), Ne(e => e + 1);
+      s(`all`), a(``), p(!1), ne(`all`), S(null), ae(`name`), ot(), Ne(e => e + 1);
     },
     dt = e => {
       s(e), ot();
@@ -10533,7 +10539,7 @@ function dt() {
       try {
         await navigator.clipboard.writeText(e), nt(t);
       } catch {
-        Me(e, `LAURA-NGO-MAP-note.txt`), nt(`Downloaded your note`);
+        Me(e, `FoodConnect-link.txt`), nt(`Downloaded your note`);
       }
     },
     _t = () => {
@@ -10558,6 +10564,7 @@ function dt() {
     },
     yt = (0, b.useMemo)(() => [...new Map(e.map(e => [e.locationLabel, {
       label: e.locationLabel,
+      ngo: e,
       coords: [e.lng, e.lat]
     }])).values()].sort((e, t) => e.label.localeCompare(t.label)), [e]),
     bt = () => {
@@ -10572,38 +10579,47 @@ function dt() {
       children: [(0, j.jsxs)(`a`, {
         className: `brand`,
         href: `#`,
-        "aria-label": `FoodConnect home`,
+        "aria-label": tr(`FoodConnect home`),
         children: [(0, j.jsx)(ut, {}), (0, j.jsxs)(`span`, {
-          children: [`FoodConnect`, (0, j.jsx)(`small`, {
+          children: [tr(`FoodConnect`), (0, j.jsx)(`small`, {
             className: `brand-initiative`,
-            children: `An initiative of the Department of Nutrition and Food Science`
+            children: tr(`An initiative of the Department of Nutrition and Food Science at LAU`)
           })]
         })]
       }), (0, j.jsxs)(`nav`, {
-        "aria-label": `Main navigation`,
+        "aria-label": tr(`Main navigation`),
         children: [(0, j.jsx)(`a`, {
           className: `active`,
           href: `#explore`,
-          children: `Explore the map`
+          children: tr(`Explore the map`)
         }), (0, j.jsx)(`a`, {
           href: `#how-it-works`,
-          children: `How it works`
+          children: tr(`How it works`)
         }), (0, j.jsx)(`button`, {
           onClick: () => y(`about`),
-          children: `Our story`
+          children: tr(`Our story`)
         })]
       }), (0, j.jsxs)(`div`, {
         className: `header-actions`,
         children: [(0, j.jsx)(`button`, {
+          type: 'button',
+          className: 'language-toggle',
+          onClick: toggleLanguage,
+          lang: language === 'en' ? 'ar' : 'en',
+          dir: language === 'en' ? 'rtl' : 'ltr',
+          children: language === 'en' ? 'العربية' : 'English'
+        }), (0, j.jsx)(`button`, {
           className: `credits-info-button`,
           onClick: () => y(`credits`),
-          "aria-label": `About FoodConnect and credits`,
-          title: `About FoodConnect and credits`,
+          "aria-label": tr(`About FoodConnect and credits`),
+          title: tr(`About FoodConnect and credits`),
           children: (0, j.jsx)(E, {
             size: 18
           })
         }), (0, j.jsxs)(`button`, {
           className: `saved-link ${f ? `is-saved` : ``}`,
+          "aria-label": tr("Saved NGOs"),
+          "aria-pressed": f,
           onClick: () => {
             p(!f), bt();
           },
@@ -10611,14 +10627,14 @@ function dt() {
             size: 17,
             fill: f ? `currentColor` : `none`
           }), (0, j.jsx)(`span`, {
-            children: `Saved`
+            children: tr(`Saved`)
           }), (0, j.jsx)(`b`, {
             children: u.length
           })]
         }), (0, j.jsxs)(`button`, {
           className: `primary header-donate`,
           onClick: bt,
-          children: ["Find an NGO ", (0, j.jsx)(C, {
+          children: [tr("Find an NGO "), (0, j.jsx)(C, {
             size: 17
           })]
         })]
@@ -10628,15 +10644,15 @@ function dt() {
         className: `intro`,
         children: [(0, j.jsxs)(`div`, {
           children: [(0, j.jsxs)(`h1`, {
-            children: [`Good food. `, (0, j.jsx)(`em`, {
-              children: `Shared.`
+            children: [tr("Good food. "), (0, j.jsx)(`em`, {
+              children: tr("Shared.")
             })]
           }), (0, j.jsx)(`p`, {
-            children: `Find an NGO near you that accepts food donations.`
+            children: tr(`Find an NGO near you that accepts food donations.`)
           }), (0, j.jsxs)(`button`, {
             className: `mobile-donate text-link`,
             onClick: bt,
-            children: ["Find an NGO ", (0, j.jsx)(C, {
+            children: [tr("Find an NGO "), (0, j.jsx)(C, {
               size: 14
             })]
           })]
@@ -10648,34 +10664,34 @@ function dt() {
           id: 'directory-notice-title',
           children: 'Important Notice'
         }), (0, j.jsx)('p', {
-          children: "This platform is an initiative by the Department of Nutrition and Food Science at LAU. It is designed to facilitate connections between food donors and NGOs, promote responsible food donation practices, and support community engagement."
+          children: tr("This platform is an initiative by the Department of Nutrition and Food Science at LAU. It is designed to facilitate connections between food donors and NGOs, promote responsible food donation practices, and support community engagement.")
         }), (0, j.jsx)('p', {
-          children: "While LAU facilitates access to relevant information through this directory, donation arrangements are coordinated directly between donors and recipient NGOs, who remain responsible for ensuring that the collection, delivery, storage, handling, and distribution of donated food comply with applicable laws and food safety requirements. To ensure a smooth and successful donation experience, we encourage donors to connect directly with their selected NGO prior to making a donation."
+          children: tr("While LAU facilitates access to relevant information through this directory, donation arrangements are coordinated directly between donors and recipient NGOs, who remain responsible for ensuring that the collection, delivery, storage, handling, and distribution of donated food comply with applicable laws and food safety requirements. To ensure a smooth and successful donation experience, we encourage donors to connect directly with their selected NGO prior to making a donation.")
         }), (0, j.jsx)('p', {
-          children: "Given the facilitative nature of the platform, LAU shall not be held liable for donation-related activities or their outcomes, or for inaccuracies or changes in information supplied by listed NGOs."
+          children: tr("Given the facilitative nature of the platform, LAU shall not be held liable for donation-related activities or their outcomes, or for inaccuracies or changes in information supplied by listed NGOs.")
         }), (0, j.jsx)('a', {
-          href: './terms.html',
+          href: termsUrl(language),
           children: 'Terms'
         })]
       }), (0, j.jsxs)(`section`, {
         id: `explore`,
         className: `explorer${m ? ` has-ngo-details` : ``}`,
         ref: Pe,
-        "aria-label": `Explore food donation NGOs`,
+        "aria-label": tr(`Explore food donation NGOs`),
         children: [!m && (0, j.jsxs)(`div`, {
           className: `mobile-switch`,
           role: `group`,
-          "aria-label": `Explore by map or list`,
+          "aria-label": tr(`Explore by map or list`),
           children: [(0, j.jsxs)(`button`, {
             className: A === `map` ? `active` : ``,
             "aria-pressed": A === `map`,
             onClick: () => Ae(`map`),
-            children: [(0, j.jsx)(he, {size: 16}), ` Explore map`]
+            children: [(0, j.jsx)(he, {size: 16}), tr(` Explore map`)]
           }), (0, j.jsxs)(`button`, {
             className: A === `list` ? `active` : ``,
             "aria-pressed": A === `list`,
             onClick: () => Ae(`list`),
-            children: [(0, j.jsx)(le, {size: 16}), ` NGO list (`, it.length, `)`]
+            children: [(0, j.jsx)(le, {size: 16}), tr(` NGO list (`), it.length, `)`]
           })]
         }), (0, j.jsxs)(`aside`, {
           className: `sidebar ${A === `list` && !m ? `mobile-active` : ``}`,
@@ -10684,24 +10700,19 @@ function dt() {
             children: [(0, j.jsxs)(`div`, {
               className: `sidebar-title`,
               children: [(0, j.jsxs)(`h2`, {
-                children: [`Find your giving place`, (0, j.jsx)(`span`, {
-                  children: `.`
-                })]
-              }), (0, j.jsx)(`span`, {
-                className: `small-index`,
-                children: `01 / EXPLORE`
+                children: tr("Find an NGO near you")
               })]
             }), (0, j.jsxs)(`div`, {
               className: `search-box`,
               children: [(0, j.jsx)(xe, {
                 size: 18
               }), (0, j.jsx)(`input`, {
-                "aria-label": `Search NGOs, towns or districts`,
-                placeholder: `Search NGO, town or district…`,
+                "aria-label": tr(`Search NGOs, towns or districts`),
+                placeholder: tr(`Search NGO, town or district…`),
                 value: i,
                 onChange: e => a(e.target.value)
               }), i && (0, j.jsx)(`button`, {
-                "aria-label": `Clear search`,
+                "aria-label": tr(`Clear search`),
                 onClick: () => a(``),
                 children: (0, j.jsx)(Te, {
                   size: 15
@@ -10714,58 +10725,40 @@ function dt() {
                 children: [(0, j.jsx)(me, {
                   size: 15
                 }), (0, j.jsxs)(`select`, {
-                  "aria-label": `Filter by region`,
+                  "aria-label": tr(`Filter by region`),
                   value: o,
                   onChange: e => dt(e.target.value),
                   children: [(0, j.jsx)(`option`, {
                     value: `all`,
-                    children: `All of Lebanon`
+                    children: tr(`All of Lebanon`)
                   }), De.map(e => (0, j.jsx)(`option`, {
-                    children: e
+                    value: e,
+                    children: tr(e)
                   }, e))]
                 }), (0, j.jsx)(T, {
                   size: 13
                 })]
-              }), (0, j.jsxs)(`button`, {
-                className: `filter-toggle ${hoursOnly || Ee ? `active` : ``}`,
-                onClick: () => k(!Ee),
-                "aria-expanded": Ee,
-                children: [(0, j.jsx)(Ce, {
-                  size: 16
-                }), ` Filters`, (hoursOnly) && (0, j.jsx)(`span`, {
-                  className: `filter-dot`
-                })]
-              })]
-            }), Ee && (0, j.jsxs)(`div`, {
-              className: `filter-panel`,
-              children: [(0, j.jsxs)(`label`, {
-                className: 'hours-confirmation',
-                children: [(0, j.jsx)('input', {
-                  type: 'checkbox',
-                  checked: hoursOnly,
-                  onChange: event => setHoursOnly(event.target.checked)
-                }), 'Hours need confirmation']
               }), x && (0, j.jsxs)(`label`, {
-                children: [`Within straight-line distance`, (0, j.jsxs)(`select`, {
+                className: `select-wrap distance-filter`,
+                children: [(0, j.jsx)(Ce, {size: 16}), (0, j.jsxs)(`select`, {
+                  "aria-label": tr("Within straight-line distance"),
                   value: te,
                   onChange: e => ne(e.target.value),
                   children: [(0, j.jsx)(`option`, {
                     value: `all`,
-                    children: `Any distance`
+                    children: tr("Any distance")
                   }), [5, 15, 30, 60].map(e => (0, j.jsxs)(`option`, {
                     value: e,
-                    children: [e, ` km`]
+                    children: [e, tr(" km")]
                   }, e))]
-                })]
-              }), (0, j.jsx)(`p`, {
-                children: `Specific food types and collection arrangements need confirming directly.`
+                }), (0, j.jsx)(T, {size: 13})]
               })]
             }), (0, j.jsxs)(`div`, {
               className: `quick-filters`,
               children: [(0, j.jsxs)(`button`, {
                 className: f ? `` : `selected`,
                 onClick: () => p(!1),
-                children: [`All NGOs `, (0, j.jsx)(`span`, {
+                children: [tr(`All NGOs `), (0, j.jsx)(`span`, {
                   children: e.length
                 })]
               }), (0, j.jsxs)(`button`, {
@@ -10773,11 +10766,11 @@ function dt() {
                 onClick: () => y(`nearby`),
                 children: [(0, j.jsx)(fe, {
                   size: 13
-                }), x ? `Nearby` : `Near me`]
+                }), x ? tr(`Nearby`) : tr(`Near me`)]
               }), (0, j.jsx)(`button`, {
                 className: f ? `selected` : ``,
                 onClick: () => p(!f),
-                "aria-label": `Show saved NGOs`,
+                "aria-label": tr(`Show saved NGOs`),
                 children: (0, j.jsx)(ce, {
                   size: 13,
                   fill: f ? `currentColor` : `none`
@@ -10788,12 +10781,12 @@ function dt() {
               children: [(0, j.jsx)(fe, {
                 size: 12
               }), (0, j.jsx)(`span`, {
-                children: x.label
+                children: x.ngo ? ngoLocation(x.ngo, language) : tr(x.label)
               }), (0, j.jsx)(`button`, {
                 onClick: () => {
                   S(null), ae(`name`), ne(`all`);
                 },
-                "aria-label": `Clear starting location`,
+                "aria-label": tr(`Clear starting location`),
                 children: (0, j.jsx)(Te, {
                   size: 12
                 })
@@ -10804,22 +10797,22 @@ function dt() {
             children: [(0, j.jsxs)(`span`, {
               children: [(0, j.jsx)(`b`, {
                 children: it.length
-              }), ` `, f ? `saved places` : `places to make a difference`]
+              }), ` `, f ? tr(`saved places`) : tr(`places to make a difference`)]
             }), (0, j.jsxs)(`select`, {
-              "aria-label": `Sort NGOs`,
+              "aria-label": tr(`Sort NGOs`),
               value: ie,
               onChange: e => {
                 e.target.value === `nearby` && !x ? y(`nearby`) : ae(e.target.value);
               },
               children: [(0, j.jsx)(`option`, {
                 value: `name`,
-                children: `Name A–Z`
+                children: tr(`Name A–Z`)
               }), (0, j.jsx)(`option`, {
                 value: `nearby`,
-                children: `Nearest first`
+                children: tr(`Nearest first`)
               }), (0, j.jsx)(`option`, {
                 value: `source`,
-                children: `NFS order`
+                children: tr(`NFS order`)
               })]
             })]
           }), (0, j.jsx)(`div`, {
@@ -10828,48 +10821,48 @@ function dt() {
             children: n ? (0, j.jsxs)(`div`, {
               className: `empty`,
               children: [(0, j.jsx)(E, {}), (0, j.jsx)(`h3`, {
-                children: `The directory couldn’t load`
+                children: tr(`The directory couldn’t load`)
               }), (0, j.jsx)(`p`, {
-                children: `Please refresh to try again.`
+                children: tr(`Please refresh to try again.`)
               }), (0, j.jsx)(`button`, {
                 className: `primary`,
                 onClick: () => location.reload(),
-                children: `Refresh`
+                children: tr(`Refresh`)
               })]
             }) : e.length === 0 ? (0, j.jsxs)(`div`, {
               className: `empty`,
               children: [(0, j.jsx)(de, {
                 className: `spin`
               }), (0, j.jsx)(`p`, {
-                children: `Gathering the giving places…`
+                children: tr(`Gathering the giving places…`)
               })]
             }) : it.length === 0 ? (0, j.jsxs)(`div`, {
               className: `empty`,
               children: [(0, j.jsx)(ue, {}), (0, j.jsx)(`h3`, {
-                children: f ? `Your giving places, together.` : `A little further may help.`
+                children: f ? tr(`Your giving places, together.`) : tr(`A little further may help.`)
               }), (0, j.jsx)(`p`, {
-                children: f ? `Tap the heart on an NGO to keep it here on this device.` : `Try another town or clear your filters to see more NGOs.`
+                children: f ? tr(`Tap the heart on an NGO to keep it here on this device.`) : tr(`Try another town or clear your filters to see more NGOs.`)
               }), (0, j.jsx)(`button`, {
                 className: `secondary`,
                 onClick: st,
-                children: `Explore all NGOs`
+                children: tr(`Explore all NGOs`)
               })]
             }) : it.map((e, t) => (0, j.jsxs)(`article`, {
               className: `ngo-card ${m?.id === e.id ? `selected` : ``}`,
               children: [(0, j.jsxs)(`button`, {
                 className: `card-main`,
                 onClick: () => at(e),
-                "aria-label": `View ${e.name}`,
+                "aria-label": tr("View {name}", {name: ngoName(e, language)}),
                 children: [(0, j.jsxs)(`div`, {
                   className: `card-body`,
                   children: [(0, j.jsx)(`h3`, {
-                    children: e.name
+                    children: ngoName(e, language)
                   }), (0, j.jsxs)(`p`, {
                     children: [(0, j.jsx)(me, {
                       size: 11
-                    }), e.locationLabel || e.district, e.distance !== null && (0, j.jsxs)(`span`, {
+                    }), ngoLocation(e, language), e.distance !== null && (0, j.jsxs)(`span`, {
                       className: `distance`,
-                      children: [`~`, e.distance.toFixed(1), ` km`]
+                      children: [`~`, e.distance.toFixed(1), tr(` km`)]
                     })]
                   })]
                 }), (0, j.jsx)(C, {
@@ -10878,7 +10871,7 @@ function dt() {
                 })]
               }), (0, j.jsx)(`button`, {
                 className: `heart-button ${u.includes(e.id) ? `is-saved` : ``}`,
-                "aria-label": `${u.includes(e.id) ? `Unsave` : `Save`} ${e.name}`,
+                "aria-label": tr(u.includes(e.id) ? tr("Unsave {name}") : tr("Save {name}"), {name: ngoName(e, language)}),
                 onClick: () => rt(e.id),
                 children: (0, j.jsx)(ce, {
                   size: 15,
@@ -10896,8 +10889,8 @@ function dt() {
               children: [(0, j.jsx)(`span`, {
                 className: `live-dot`
               }), (0, j.jsxs)(`span`, {
-                children: [`Lebanon, connected`, (0, j.jsxs)(`small`, {
-                  children: [e.length, ` NGOs. One shared purpose.`]
+                children: [tr(`Lebanon, connected`), (0, j.jsxs)(`small`, {
+                  children: [e.length, tr(` NGOs. One shared purpose.`)]
                 })]
               })]
             }), (0, j.jsxs)(`div`, {
@@ -10908,14 +10901,14 @@ function dt() {
                 onClick: () => _(`map`),
                 children: [(0, j.jsx)(he, {
                   size: 14
-                }), ` Map`]
+                }), tr(` Map`)]
               }), (0, j.jsxs)(`button`, {
                 className: g === `atlas` ? `active` : ``,
                 "aria-pressed": g === `atlas`,
                 onClick: () => _(`atlas`),
                 children: [(0, j.jsx)(w, {
                   size: 14
-                }), ` 3D atlas`]
+                }), tr(` 3D atlas`)]
               })]
             })]
           }), g === `map` ? (0, j.jsx)(b.Suspense, {
@@ -10923,9 +10916,11 @@ function dt() {
               className: `atlas-loading`,
               children: [(0, j.jsx)(de, {
                 className: `spin`
-              }), `Preparing your map…`]
+              }), tr(`Preparing your map…`)]
             }),
             children: (0, j.jsx)(ct, {
+              key: language,
+              language,
               items: it,
               allItems: e,
               selected: m,
@@ -10940,9 +10935,11 @@ function dt() {
               className: `atlas-loading`,
               children: [(0, j.jsx)(de, {
                 className: `spin`
-              }), `Preparing your atlas…`]
+              }), tr(`Preparing your atlas…`)]
             }),
             children: (0, j.jsx)(lt, {
+              key: language,
+              language,
               onNearby: () => y(`nearby`),
               origin: x,
               items: it,
@@ -10950,7 +10947,7 @@ function dt() {
               onSelect: at,
               resetKey: je,
               onError: () => {
-                _(`map`), nt(`3D is unavailable on this device. The map is ready to explore.`);
+                _(`map`), nt(tr(`3D is unavailable on this device. The map is ready to explore.`));
               }
             })
           }), (0, j.jsxs)(`div`, {
@@ -10965,20 +10962,22 @@ function dt() {
             },
             children: [(0, j.jsx)(ge, {
               size: 14
-            }), ` All Lebanon`]
+            }), tr(` All Lebanon`)]
           }), (0, j.jsxs)(`div`, {
             className: `map-legend`,
             children: [(0, j.jsxs)(`span`, {
               children: [(0, j.jsx)(`i`, {
                 className: `legend-pin`
-              }), `Supplied or researched pin`]
+              }), tr(`Supplied or researched pin`)]
             }), (0, j.jsxs)(`span`, {
               children: [(0, j.jsx)(`i`, {
                 className: `legend-pin approx`
-              }), `Approximate location`]
+              }), tr(`Approximate location`)]
             })]
           }), m && (0, j.jsx)(ft, {
             ngo: m,
+            language,
+            tr,
             saved: u.includes(m.id),
             onSave: () => rt(m.id),
             onClose: ot,
@@ -10988,27 +10987,21 @@ function dt() {
       }), (0, j.jsxs)(`section`, {
         id: `how-it-works`,
         className: `how-section`,
-        children: [(0, j.jsxs)(`div`, {
-          className: `how-intro`,
-          children: [(0, j.jsxs)(`p`, {
-            children: [`For households, caterers, wedding planners,`, (0, j.jsx)(`br`, {}), `and anyone with good food to share.`]
-          }), (0, j.jsxs)(`button`, {
-            className: `text-link`,
-            onClick: bt,
-            children: ["Browse the map ", (0, j.jsx)(ee, {
-              size: 16
-            })]
-          })]
-        }), (0, j.jsxs)(`div`, {
+        'aria-labelledby': 'how-heading',
+        tabIndex: -1,
+        children: [(0, j.jsx)(`h2`, {
+          id: 'how-heading',
+          children: tr("How it works")
+        }), (0, j.jsx)(`ol`, {
           className: `steps`,
-          children: [(0, j.jsxs)(`div`, {
-            children: [(0, j.jsx)(me, {}), (0, j.jsx)(`h2`, {
+          children: donationSteps.map(([title, description]) => (0, j.jsxs)(`li`, {
+            children: [(0, j.jsx)(`h3`, {
               className: `step-title`,
-              children: `Find your connection`
+              children: tr(title)
             }), (0, j.jsx)(`p`, {
-              children: `Explore the map to identify an NGO close to you.`
+              children: tr(description)
             })]
-          })]
+          }, title))
         })]
       }), (0, j.jsxs)('section', {
         className: 'listing-contact',
@@ -11018,7 +11011,7 @@ function dt() {
             children: 'Would your NGO like to be listed?'
           }), (0, j.jsx)('a', {
             className: 'source-link',
-            href: './terms.html#listing-requests',
+            href: termsUrl(language, "#listing-requests"),
             children: 'See listing requests in the Terms'
           })]
         }), (0, j.jsx)('a', {
@@ -11030,27 +11023,27 @@ function dt() {
           className: `brand`,
           href: `#`,
           children: (0, j.jsxs)(`span`, {
-            children: [`FoodConnect`, (0, j.jsx)(`small`, {
-              children: `Share food. Waste less.`
+            children: [tr(`FoodConnect`), (0, j.jsx)(`small`, {
+              children: tr(`Share food. Waste less.`)
             })]
           })
         }), (0, j.jsx)(`p`, {
-          children: "Last updated version December 2026."
+          children: tr("Last updated version December 2026.")
         }), (0, j.jsxs)(`div`, {
           children: [(0, j.jsxs)(`button`, {
             onClick: () => y(`credits`),
-            children: [`About FoodConnect `, (0, j.jsx)(E, {
+            children: [tr(`About FoodConnect `), (0, j.jsx)(E, {
               size: 13
             })]
           }), (0, j.jsxs)(`button`, {
             onClick: _t,
-            children: [`Share the map `, (0, j.jsx)(Se, {
+            children: [tr(`Share the map `), (0, j.jsx)(Se, {
               size: 13
             })]
           })]
         }), (0, j.jsx)('a', {
           className: 'terms-link',
-          href: './terms.html',
+          href: termsUrl(language),
           children: 'Terms'
         })]
       })]
@@ -11059,8 +11052,8 @@ function dt() {
       role: `status`,
       children: [(0, j.jsx)(re, {
         size: 17
-      }), se, (0, j.jsx)(`button`, {
-        "aria-label": `Dismiss notification`,
+      }), tr(se), (0, j.jsx)(`button`, {
+        "aria-label": tr(`Dismiss notification`),
         onClick: () => pe(``),
         children: (0, j.jsx)(Te, {
           size: 14
@@ -11068,48 +11061,40 @@ function dt() {
       })]
     }), v && (0, j.jsx)(pt, {
       onClose: () => y(null),
-      children: v === `credits` ? (0, j.jsx)(Be, {}) : v === `about` ? (0, j.jsxs)(j.Fragment, {
+      tr,
+      children: v === `credits` ? (0, j.jsx)(Be, {tr}) : v === `about` ? (0, j.jsxs)(j.Fragment, {
         children: [(0, j.jsx)(`h2`, {
-          children: `Our story`
+          children: tr(`Our story`)
         }), (0, j.jsx)(`p`, {
           className: `modal-lead`,
-          children: `FoodConnect is an informational directory of independent NGOs that may accept food donations. This initiative by the Department of Nutrition and Food Science at the Lebanese American University gives individuals, wedding planners, caterers, and event organizers a practical starting point for sharing surplus food and reducing food waste.`
+          children: tr("In Lebanon, we cook with love, and sometimes, we cook too much. When the wedding ends or the guests go home, good food is often thrown away. Meanwhile, about one in five people struggles to get enough to eat. FoodConnect was created to help close this gap. An initiative of the Department of Nutrition and Food Science at the Lebanese American University, it helps families, caterers, wedding planners, and event organizers find NGOs across Lebanon that may accept surplus food.")
         }), (0, j.jsx)(`p`, {
-          children: `Donors are encouraged to contact NGOs directly. LAU does not arrange donations or endorse listed organizations.`
-        }), (0, j.jsxs)(`div`, {
-          className: `modal-stat`,
-          children: [(0, j.jsxs)(`strong`, {
-            children: [e.length, (0, j.jsx)(`small`, {
-              children: `NGO records`
-            })]
-          }), (0, j.jsxs)(`strong`, {
-            children: [`1`, (0, j.jsx)(`small`, {
-              children: `shared purpose`
-            })]
-          })]
+          children: tr("The next time there is more than enough, make one call. Your extra could be someone's dinner tonight. Please contact the NGO before donating. LAU does not arrange donations or endorse listed organizations.")
         }), (0, j.jsxs)(`button`, {
           className: `primary`,
           onClick: () => {
-            y(null), bt();
+            y(null);
+            requestAnimationFrame(bt);
           },
-          children: [`Explore the giving places `, (0, j.jsx)(ee, {
+          children: [tr("Find an NGO near you"), (0, j.jsx)(ee, {
             size: 17
           })]
         })]
       }) : v === `data` ? (0, j.jsx)(mt, {
-        data: e
+        data: e,
+        tr
       }) : v === `nearby` ? (0, j.jsxs)(j.Fragment, {
         children: [(0, j.jsxs)(`div`, {
           className: `modal-eyebrow`,
           children: [(0, j.jsx)(fe, {
             size: 18
-          }), ` FIND SOMETHING CLOSE TO YOU`]
+          }), tr(` FIND SOMETHING CLOSE TO YOU`)]
         }), (0, j.jsxs)(`h2`, {
-          children: [`A good place`, (0, j.jsx)(`br`, {}), (0, j.jsx)(`em`, {
-            children: `to begin.`
+          children: [tr(`A good place`), (0, j.jsx)(`br`, {}), (0, j.jsx)(`em`, {
+            children: tr(`to begin.`)
           })]
         }), (0, j.jsx)(`p`, {
-          children: `Use your location, or choose a starting town. Distances are straight-line estimates, not driving distances. Approximate pins may affect the order.`
+          children: tr(`Use your location, or choose a starting town. Distances are straight-line estimates, not driving distances. Approximate pins may affect the order.`)
         }), (0, j.jsxs)(`button`, {
           className: `primary full`,
           onClick: vt,
@@ -11120,27 +11105,27 @@ function dt() {
             size: 17
           }) : (0, j.jsx)(fe, {
             size: 17
-          }), ` `, D ? `Finding your location…` : `Use my current location`]
+          }), ` `, D ? tr(`Finding your location…`) : tr(`Use my current location`)]
         }), D && (0, j.jsx)(`button`, {
           className: `location-cancel`,
           onClick: () => { locationRequest.current?.abort(); locationRequest.current = null; O(false); },
-          children: `Cancel location request`
+          children: tr(`Cancel location request`)
         }), (0, j.jsx)(`p`, {
           className: `location-status`,
           role: `status`,
           "aria-live": `polite`,
-          children: D ? `Allow location when your browser asks. Finding your position may take around 30 seconds.` : `On a phone, open this website directly in Safari or Chrome and allow location access when asked.`
+          children: D ? tr(`Allow location when your browser asks. Finding your position may take around 30 seconds.`) : tr(`On a phone, open this website directly in Safari or Chrome and allow location access when asked.`)
         }), _e && (0, j.jsx)(`p`, {
           role: `alert`,
           className: `inline-warning`,
-          children: _e
+          children: tr(_e)
         }), (0, j.jsx)(`div`, {
           className: `or-divider`,
-          children: `or choose a starting area`
+          children: tr(`or choose a starting area`)
         }), (0, j.jsxs)(`label`, {
           className: `field-label`,
-          children: [`Town / neighborhood`, (0, j.jsxs)(`select`, {
-            "aria-label": `Starting town`,
+          children: [tr(`Town / neighborhood`), (0, j.jsxs)(`select`, {
+            "aria-label": tr(`Starting town`),
             defaultValue: ``,
             onChange: e => {
               let t = yt[Number(e.target.value)];
@@ -11149,15 +11134,15 @@ function dt() {
             children: [(0, j.jsx)(`option`, {
               value: ``,
               disabled: !0,
-              children: `Select a town…`
+              children: tr(`Select a town…`)
             }), yt.map((e, t) => (0, j.jsx)(`option`, {
               value: t,
-              children: e.label
+              children: ngoLocation(e.ngo, language)
             }, e.label))]
           })]
         }), (0, j.jsx)(`p`, {
           className: `privacy-note`,
-          children: `Your device location is used only in this browser and is never saved.`
+          children: tr(`Your device location is used only in this browser and is never saved.`)
         })]
       }) : null
     })]
@@ -11168,23 +11153,25 @@ function ft({
   saved: t,
   onSave: n,
   onClose: r,
-  onCopy: a
+  onCopy: a,
+  language,
+  tr
 }) {
   let u = Ae(e),
-    d = e.contact.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0];
+    d = e.contact?.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0];
   return (0, j.jsxs)(`section`, {
     className: `detail-panel`,
-    "aria-label": `NGO details`,
+    "aria-label": tr(`NGO details`),
     children: [(0, j.jsxs)(`div`, {
       className: `detail-top`,
       children: [(0, j.jsxs)(`span`, {
         children: [(0, j.jsx)(me, {
           size: 13
-        }), e.region]
+        }), tr(e.region)]
       }), (0, j.jsxs)(`div`, {
         children: [(0, j.jsx)(`button`, {
           onClick: n,
-          "aria-label": t ? `Unsave NGO` : `Save NGO`,
+          "aria-label": t ? tr(`Unsave NGO`) : tr(`Save NGO`),
           className: t ? `is-saved` : ``,
           children: (0, j.jsx)(ce, {
             size: 18,
@@ -11192,50 +11179,52 @@ function ft({
           })
         }), (0, j.jsx)(`button`, {
           onClick: r,
-          "aria-label": `Close NGO details`,
+          "aria-label": tr(`Close NGO details`),
           children: (0, j.jsx)(Te, {
             size: 20
           })
         })]
       })]
     }), (0, j.jsx)(`h2`, {
-      children: e.name
-    }), (0, j.jsx)(`p`, {
+      children: ngoName(e, language)
+    }), e.nameAr && e.nameAr !== e.name && (0, j.jsx)(`p`, {
       className: `arabic-name`,
-      lang: `ar`,
-      dir: `rtl`,
-      children: e.nameAr
+      lang: language === 'ar' ? 'en' : 'ar',
+      dir: 'auto',
+      children: language === 'ar' ? e.name : e.nameAr
     }), (0, j.jsx)(DonationReception, {
-      ngo: e
+      ngo: e,
+      tr
     }), (0, j.jsxs)(`div`, {
       className: `detail-section`,
       children: [(0, j.jsx)(`h4`, {
-        children: `FIND THEM`
+        children: tr(`FIND THEM`)
       }), (0, j.jsxs)(`p`, {
         className: `address`,
         children: [(0, j.jsx)(me, {
           size: 16
         }), (0, j.jsxs)(`span`, {
-          children: [e.locationLabel, (0, j.jsxs)(`small`, {
-            lang: `ar`,
-            dir: `auto`,
-            children: [e.updatedAddress ? `Updated address: ` : `Sheet address: `, e.updatedAddress || e.addressAr]
+          children: [ngoLocation(e, language), (language === 'en' ? e.updatedAddress || e.addressAr : e.updatedAddress) && (0, j.jsxs)(`small`, {
+            children: [e.updatedAddress ? tr("Updated address: ") : tr("Sheet address: "), (0, j.jsx)(`bdi`, {
+              dir: 'auto',
+              children: e.updatedAddress || e.addressAr
+            })]
           })]
         })]
       }), (0, j.jsxs)(`div`, {
         className: `precision ${e.precision === `address` ? `address-verified` : ``}`,
         children: [(0, j.jsx)(E, {
           size: 13
-        }), A(e.precision)]
+        }), tr(A(e.precision))]
       }), e.sourceNote && (0, j.jsx)(`p`, {
         className: `location-note`,
-        children: e.sourceNote
+        children: tr(e.sourceNote)
       }), e.sourceUrl && (0, j.jsxs)(`a`, {
         href: e.coordinateSourceUrl || e.sourceUrl,
         target: `_blank`,
         rel: `noreferrer`,
         className: `source-link`,
-        children: [`Location source `, (0, j.jsx)(se, {
+        children: [tr(`Location source `), (0, j.jsx)(se, {
           size: 11
         })]
       }), e.locationOptions?.length > 1 && (0, j.jsxs)('div', {
@@ -11246,27 +11235,27 @@ function ft({
           href: place.url,
           target: '_blank',
           rel: 'noreferrer',
-          children: 'Location ' + (index + 1)
+          children: tr('Location ' )+ (index + 1)
         }, place.url))]
       })]
     }), (0, j.jsxs)(`div`, {
       className: `detail-section`,
       children: [(0, j.jsx)(`h4`, {
-        children: `START A CONVERSATION`
+        children: tr(`START A CONVERSATION`)
       }), (0, j.jsxs)(`div`, {
         className: `contact-buttons`,
         children: [u.map(e => (0, j.jsxs)(`a`, {
           href: `tel:${e.number}`,
           children: [(0, j.jsx)(ye, {
             size: 15
-          }), e.display, (0, j.jsx)(C, {
+          }), (0, j.jsx)(`bdi`, {dir: "ltr", children: e.display}), (0, j.jsx)(C, {
             size: 14
           })]
         }, e.number)), d && (0, j.jsxs)(`a`, {
           href: `mailto:${d}`,
           children: [(0, j.jsx)(pe, {
             size: 15
-          }), d, (0, j.jsx)(C, {
+          }), (0, j.jsx)(`bdi`, {dir: "ltr", children: d}), (0, j.jsx)(C, {
             size: 14
           })]
         })]
@@ -11277,7 +11266,7 @@ function ft({
         href: `https://wa.me/${Ze(e)}`,
         target: `_blank`,
         rel: `noreferrer`,
-        children: [`WhatsApp this NGO `, (0, j.jsx)(C, {
+        children: [tr(`WhatsApp this NGO `), (0, j.jsx)(C, {
           size: 14
         })]
       })]
@@ -11290,27 +11279,33 @@ function ft({
         rel: `noreferrer`,
         children: [(0, j.jsx)(_e, {
           size: 16
-        }), ` Find on Google Maps `, (0, j.jsx)(C, {
+        }), tr(` Find on Google Maps `), (0, j.jsx)(C, {
           size: 15
         })]
       }), (0, j.jsxs)(`button`, {
         className: `text-link`,
-        onClick: () => a(`${location.origin}${location.pathname}?ngo=${e.id}`, `NGO link copied`),
+        onClick: () => {
+          const url = new URL(location.pathname, location.origin);
+          url.searchParams.set('ngo', e.id);
+          if (language === 'ar') url.searchParams.set('lang', 'ar');
+          a(url.href, tr(`NGO link copied`));
+        },
         children: [(0, j.jsx)(Se, {
           size: 13
-        }), ` Share this NGO`]
+        }), tr(` Share this NGO`)]
       })]
     }), (0, j.jsx)(`p`, {
       className: `lau-disclaimer`,
       children: (0, j.jsx)(`strong`, {
-        children: `LAU does not arrange or oversee donations.`
+        children: tr(`LAU does not arrange or oversee donations.`)
       })
     })]
   });
 }
 function pt({
   children: e,
-  onClose: t
+  onClose: t,
+  tr
 }) {
   let n = (0, b.useRef)();
   return (0, b.useEffect)(() => {
@@ -11335,12 +11330,12 @@ function pt({
       className: `modal`,
       role: `dialog`,
       "aria-modal": `true`,
-      "aria-label": `FoodConnect information`,
+      "aria-label": tr(`FoodConnect information`),
       ref: n,
       children: [(0, j.jsx)(`button`, {
         className: `modal-close`,
         onClick: t,
-        "aria-label": `Close dialog`,
+        "aria-label": tr(`Close dialog`),
         children: (0, j.jsx)(Te, {
           size: 21
         })
@@ -11350,7 +11345,7 @@ function pt({
 }
 function mt({
   data: e,
-  onExport: t
+  tr
 }) {
   let n = e.filter(e => e.precision === `address`).length;
   return (0, j.jsxs)(j.Fragment, {
@@ -11358,70 +11353,70 @@ function mt({
       className: `modal-eyebrow`,
       children: [(0, j.jsx)(E, {
         size: 18
-      }), ` BEHIND THE PINS`]
+      }), tr(` BEHIND THE PINS`)]
     }), (0, j.jsxs)(`p`, {
-      children: [`The directory uses all `, e.length, ` NGO records supplied by the NGOs.`]
+      children: [tr(`The directory uses all `), e.length, tr(` NGO records supplied by the NGOs.`)]
     }), (0, j.jsxs)(`div`, {
       className: `data-facts`,
       children: [(0, j.jsxs)(`div`, {
         children: [(0, j.jsx)(`span`, {
-          children: `Workbook date shown inside sheet`
+          children: tr(`Workbook date shown inside sheet`)
         }), (0, j.jsx)(`b`, {
-          children: `14 October 2026`
+          children: tr(`14 October 2026`)
         })]
       }), (0, j.jsxs)(`div`, {
         children: [(0, j.jsx)(`span`, {
-          children: `Location research`
+          children: tr(`Location research`)
         }), (0, j.jsx)(`b`, {
-          children: `21 October 2026`
+          children: tr(`21 October 2026`)
         })]
       }), (0, j.jsxs)(`div`, {
         children: [(0, j.jsx)(`span`, {
-          children: `Researched address pins`
+          children: tr(`Researched address pins`)
         }), (0, j.jsx)(`b`, {
           children: n
         })]
       }), (0, j.jsxs)(`div`, {
         children: [(0, j.jsx)(`span`, {
-          children: `Approximate area / town / region pins`
+          children: tr(`Approximate area / town / region pins`)
         }), (0, j.jsx)(`b`, {
           children: e.length - n
         })]
       })]
     }), (0, j.jsx)(`p`, {
-      children: `Solid green pins indicate coordinates supported by a researched address or map listing. Outlined pins indicate an approximate neighborhood, town, or region. Each NGO’s details show the source and any location conflicts. These are map references, not confirmed donation handover points.`
+      children: tr(`Solid green pins indicate coordinates supported by a researched address or map listing. Outlined pins indicate an approximate neighborhood, town, or region. Each NGO’s details show the source and any location conflicts. These are map references, not confirmed donation handover points.`)
     }), (0, j.jsx)(`p`, {
-      children: `Saved NGOs stay on this device.`
+      children: tr(`Saved NGOs stay on this device.`)
     }), (0, j.jsxs)(`div`, {
       className: `data-links`,
       children: [(0, j.jsxs)(`a`, {
         href: `https://www.geoboundaries.org/api/current/gbOpen/LBN/ADM1/`,
         target: `_blank`,
         rel: `noreferrer`,
-        children: [`Boundary data · geoBoundaries `, (0, j.jsx)(se, {
+        children: [tr(`Boundary data · geoBoundaries `), (0, j.jsx)(se, {
           size: 12
         })]
       }), (0, j.jsxs)(`a`, {
         href: `https://www.openstreetmap.org/copyright`,
         target: `_blank`,
         rel: `noreferrer`,
-        children: [`Map data · OpenStreetMap contributors `, (0, j.jsx)(se, {
+        children: [tr(`Map data · OpenStreetMap contributors `), (0, j.jsx)(se, {
           size: 12
         })]
       }), (0, j.jsxs)(`a`, {
         href: `https://carto.com/attributions`,
         target: `_blank`,
         rel: `noreferrer`,
-        children: [`Basemap · CARTO `, (0, j.jsx)(se, {
+        children: [tr(`Basemap · CARTO `), (0, j.jsx)(se, {
           size: 12
         })]
       })]
     }), (0, j.jsxs)(`div`, {
       className: `foodbank-resource`,
       children: [(0, j.jsx)(`b`, {
-        children: `Lebanese Food Bank`
+        children: tr(`Lebanese Food Bank`)
       }), (0, j.jsx)(`p`, {
-        children: `Rizkallah and Boutros Centre, 5th floor, Sin el Fil. Call to arrange food donations and confirm reception hours.`
+        children: tr(`Rizkallah and Boutros Centre, 5th floor, Sin el Fil. Call to arrange food donations and confirm reception hours.`)
       }), (0, j.jsx)(`a`, {
         href: `tel:+9611510499`,
         children: `+961 1 510 499`
@@ -11429,7 +11424,7 @@ function mt({
         target: `_blank`,
         rel: `noreferrer`,
         href: `https://lebanesefoodbank.org/contact-us/`,
-        children: `Official contact page ↗`
+        children: tr(`Official contact page ↗`)
       })]
     })]
   });
