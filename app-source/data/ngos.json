@@ -34,14 +34,15 @@
       "sourceUrl": "https://khaledfoundations.org/",
       "note": "No confirmed donation reception schedule obtained. Contact the receiving branch."
     },
-    "whatsapp": "96181877224"
+    "whatsapp": "96181877224",
+    "locationAr": "الأوزاعي، الضاحية الجنوبية لبيروت"
   },
   {
     "id": 3,
     "row": 5,
     "region": "Beirut",
     "district": "Beirut",
-    "nameAr": "جمعية كشاف المسلم",
+    "nameAr": "جمعية الكشّاف المسلم في لبنان",
     "addressAr": "المصيطبة",
     "name": "Muslim Scout Association of Lebanon",
     "contact": "03 649 949",
@@ -115,7 +116,9 @@
       "note": "Contact page contains unrelated content; do not treat it as a reliable hours source. Confirm directly."
     },
     "locationUpdatedAt": "2026-11-19",
-    "updatedAddress": "Hassana Fathallah Daouk Street, Tallet Al-Khayat Garden, Beirut"
+    "updatedAddress": "Hassana Fathallah Daouk Street, Tallet Al-Khayat Garden, Beirut",
+    "locationAr": "تلّة الخيّاط، بيروت",
+    "updatedAddressAr": "شارع حسناء فتح الله الداعوق، قرب حديقة تلّة الخيّاط، بيروت"
   },
   {
     "id": 6,
@@ -149,7 +152,8 @@
     "hoursResearch": {
       "status": "not_reviewed",
       "note": "Donation reception hours require direct confirmation."
-    }
+    },
+    "locationAr": "شارع عبد الرحمن لبّان، شرق المدينة الرياضية، بيروت"
   },
   {
     "id": 14,
@@ -366,7 +370,7 @@
     "row": 13,
     "region": "Beirut",
     "district": "Beirut",
-    "nameAr": "الجمعية الخيرية للروم الكاثوليك \nمطعم المحبة عكاوي",
+    "nameAr": "الجمعية الخيرية للروم الكاثوليك – مطعم المحبة في عكّاوي",
     "addressAr": "عكاوي",
     "name": "The Greek Catholic Welfare Association of Beirut and its Suburbs",
     "contact": "01 442 937",
@@ -392,7 +396,8 @@
       "status": "not_reviewed",
       "note": "Donation reception hours require direct confirmation."
     },
-    "locationUpdatedAt": "2026-11-19"
+    "locationUpdatedAt": "2026-11-19",
+    "locationAr": "عكّاوي، الرميل، بيروت"
   },
   {
     "id": 23,
@@ -476,7 +481,8 @@
         "lng": 35.5431703,
         "url": "https://www.google.com/maps?q=33.8825786,35.5431703"
       }
-    ]
+    ],
+    "locationAr": "أوتوستراد ميرنا الشالوحي، سنّ الفيل"
   },
   {
     "id": 27,
@@ -514,7 +520,9 @@
       "note": "No confirmed donation reception schedule obtained. Contact the receiving branch."
     },
     "locationUpdatedAt": "2026-11-19",
-    "updatedAddress": "Hamra cairo street youssef Assaf building 180 same as rossa cafe 3rd floor"
+    "updatedAddress": "Hamra cairo street youssef Assaf building 180 same as rossa cafe 3rd floor",
+    "locationAr": "الحمرا، بيروت",
+    "updatedAddressAr": "الحمرا، شارع القاهرة، مبنى يوسف عسّاف رقم ١٨٠، الطابق الثالث، في المبنى الذي يضمّ مقهى روسا"
   },
   {
     "id": 31,
@@ -563,7 +571,7 @@
     "row": 20,
     "region": "North",
     "district": "Bcharre",
-    "nameAr": "جمعية مار منصور",
+    "nameAr": "جمعية مار منصور – سيّدة بشرّي",
     "addressAr": "حدشيت",
     "name": "Saint Vincent de Paul - Notre Dame - Bcharre",
     "contact": "03 882 415",
@@ -598,7 +606,8 @@
         "lng": 36.0112801,
         "url": "https://www.google.com/maps?q=34.2487144,36.0112801"
       }
-    ]
+    ],
+    "locationAr": "بشرّي، شمال لبنان"
   },
   {
     "id": 43,
@@ -1014,7 +1023,8 @@
       "note": "Donation reception hours require direct confirmation."
     },
     "locationUpdatedAt": "2026-11-19",
-    "updatedAddress": "الهبارية - جنوب لبنان - مبنى يوسف نور الدين الاجتماعي الثقافي- الطابق الاول"
+    "updatedAddress": "الهبارية - جنوب لبنان - مبنى يوسف نور الدين الاجتماعي الثقافي- الطابق الاول",
+    "locationAr": "الهبارية، حاصبيا"
   },
   {
     "id": 71,
@@ -1183,7 +1193,7 @@
     "row": 41,
     "region": "Baalbek-Hermel",
     "district": "Baalback",
-    "nameAr": "Safe Side جمعية",
+    "nameAr": "جمعية سايف سايد",
     "addressAr": "بعلبك / الهرمل",
     "name": "Safe Side Association",
     "contact": "78 877 234",
@@ -1226,7 +1236,7 @@
     "row": 42,
     "region": "Baalbek-Hermel",
     "district": "Baalback",
-    "nameAr": "Leaders Of Tomorrow",
+    "nameAr": "جمعية قادة الغد",
     "addressAr": "البقاع الشمالي، الفاكهة، الزيتون، الطريق الداخلي، حي الجامع.",
     "name": "Leaders of Tomorrow",
     "contact": "70 218 220",
@@ -1255,7 +1265,9 @@
       "note": "Donation reception hours require direct confirmation."
     },
     "locationUpdatedAt": "2026-11-19",
-    "updatedAddress": "البقاع الشمالي، الفاكهة، الزيتون، الطريق الداخلي، حي الجامع."
+    "updatedAddress": "البقاع الشمالي، الفاكهة، الزيتون، الطريق الداخلي، حي الجامع.",
+    "locationAr": "الفاكهة / جديدة الفاكهة، بعلبك–الهرمل",
+    "updatedAddressAr": "البقاع الشمالي، الفاكهة، الزيتون، الطريق الداخلي، حيّ الجامع."
   },
   {
     "id": 81,
@@ -1304,7 +1316,7 @@
     "row": 46,
     "region": "Bekaa",
     "district": "Zahle",
-    "nameAr": "Jebid جمعية",
+    "nameAr": "جمعية جيبيد",
     "addressAr": "عنجر",
     "name": "JEBID - A Smile For A Child, Hope For The Future",
     "contact": "• 03-939319\n• 03-542497\n• 03-130407",
@@ -1339,7 +1351,7 @@
     "row": 47,
     "region": "Bekaa",
     "district": "West Bekaa",
-    "nameAr": "Rans جمعية",
+    "nameAr": "جمعية رانس",
     "addressAr": "جب جنين",
     "name": "Rans Association",
     "contact": "70 095 810",
@@ -1423,7 +1435,7 @@
     "row": 49,
     "region": "Bekaa",
     "district": "West Bekaa",
-    "nameAr": "جمعية نغم هاشم الخيرية \nمقعدين - Trisomy",
+    "nameAr": "جمعية نغم هاشم الخيرية لرعاية الأيتام والأشخاص ذوي الإعاقة",
     "addressAr": "تعلبايا",
     "name": "Nagham Hachem Association for supporting Orphans and People with Disabilities",
     "contact": "70 048 576",
@@ -1494,7 +1506,8 @@
       "note": "Donation reception hours require direct confirmation."
     },
     "locationUpdatedAt": "2026-11-19",
-    "updatedAddress": "قضاء عالية، بلدة شانيه، شارع الدفيرين، داخل العقار رقم 1999 (ملك الشيخ سليم حمدان أبي المنى)، في الطابق الأرضي"
+    "updatedAddress": "قضاء عالية، بلدة شانيه، شارع الدفيرين، داخل العقار رقم 1999 (ملك الشيخ سليم حمدان أبي المنى)، في الطابق الأرضي",
+    "locationAr": "شانيه، عاليه"
   },
   {
     "id": 90,
@@ -1575,7 +1588,8 @@
     "locationUpdatedAt": "2026-11-19",
     "updatedAddress": "قضاء الشوف، برجا، طريق الجبانة، ملك محمد عبد الجليل الشمعة",
     "mapsUrl": "https://www.google.com/maps/place/Barja",
-    "confirmLocation": true
+    "confirmLocation": true,
+    "locationAr": "برجا، الشوف"
   },
   {
     "id": 94,
@@ -1627,7 +1641,7 @@
     "row": 55,
     "region": "Mount Lebanon",
     "district": "Aley",
-    "nameAr": "Will Association جمعية",
+    "nameAr": "جمعية ويل",
     "addressAr": "دير قوبل",
     "name": "Will Association",
     "contact": "76 457 257 or 03 051 239",
@@ -1732,7 +1746,8 @@
       "note": "Donation reception hours require direct confirmation."
     },
     "locationUpdatedAt": "2026-11-19",
-    "confirmLocation": true
+    "confirmLocation": true,
+    "locationAr": "الفيدار، جبيل"
   },
   {
     "id": 107,
@@ -1766,7 +1781,8 @@
       "note": "Donation reception hours require direct confirmation."
     },
     "locationUpdatedAt": "2026-11-19",
-    "confirmLocation": true
+    "confirmLocation": true,
+    "locationAr": "بعقلين، الشوف"
   },
   {
     "id": 108,
@@ -1853,14 +1869,15 @@
         "lng": 35.538408,
         "url": "https://www.google.com/maps?q=33.8879020,35.5384080"
       }
-    ]
+    ],
+    "locationAr": "حرش تابت، سنّ الفيل"
   },
   {
     "id": 123,
     "row": 61,
     "region": "Mount Lebanon",
     "district": "Metn",
-    "nameAr": "AFEL جمعية",
+    "nameAr": "جمعية أفيل",
     "addressAr": "سن الفيل / عشقوت",
     "name": "AFEL Association",
     "contact": "03 823 215",
@@ -1897,7 +1914,8 @@
         "lng": 35.5371406,
         "url": "https://www.google.com/maps?q=33.8822125,35.5371406"
       }
-    ]
+    ],
+    "locationAr": "شارع يوسف كرم، سنّ الفيل"
   },
   {
     "id": 124,
@@ -1933,14 +1951,15 @@
       "checkedAt": "2026-10-29",
       "sourceUrl": "https://www.ayadinaassociation.org/contact-us/",
       "note": "No confirmed donation reception schedule obtained. Contact the receiving branch."
-    }
+    },
+    "locationAr": "مركز أيادينا، النبعة، سنّ الفيل"
   },
   {
     "id": 125,
     "row": 63,
     "region": "Mount Lebanon",
     "district": "Metn",
-    "nameAr": "جمعية مار منصور",
+    "nameAr": "جمعية مار منصور في لبنان – المركز الرئيسي",
     "addressAr": "برج حمود",
     "name": "The Society of Saint Vincent de Paul - Lebanon/ Société de Saint Vincent de Paul Liban",
     "contact": "03 481 205 or 03 478410",
@@ -1970,7 +1989,8 @@
       "sourceUrl": "https://stvincentlb.org/contact/",
       "note": "No confirmed donation reception schedule obtained. Contact the receiving branch."
     },
-    "hidePrecisionLabel": true
+    "hidePrecisionLabel": true,
+    "locationAr": "مركز فريديريك أوزانام، برج حمّود"
   },
   {
     "id": 127,
@@ -2046,7 +2066,8 @@
     "hoursResearch": {
       "status": "not_reviewed",
       "note": "Donation reception hours require direct confirmation."
-    }
+    },
+    "locationAr": "معهد الأب روبرتس، مبنى ١٦٩، شارع ٦، عين عار"
   },
   {
     "id": 133,
@@ -2088,14 +2109,15 @@
         "lng": 35.64805,
         "url": "https://www.google.com/maps?q=33.9869130,35.6480500"
       }
-    ]
+    ],
+    "locationAr": "ساحل علما، جونية"
   },
   {
     "id": 134,
     "row": 69,
     "region": "Mount Lebanon",
     "district": "Kesrouan",
-    "nameAr": "منعمل فرق سوا",
+    "nameAr": "جمعية خطوات الله",
     "addressAr": "حارة صخر",
     "name": "Les Pas de Dieu",
     "contact": "03 117 795",
@@ -2124,14 +2146,15 @@
       "checkedAt": "2026-10-29",
       "sourceUrl": "https://lespasdedieu.org/contact-us/",
       "note": "No confirmed donation reception schedule obtained. Contact the receiving branch."
-    }
+    },
+    "locationAr": "صربا، جونية"
   },
   {
     "id": 136,
     "row": 70,
     "region": "Mount Lebanon",
     "district": "Kesrouan",
-    "nameAr": "A Tout Coeur",
+    "nameAr": "جمعية آ تو كير",
     "addressAr": "جونية - أدما",
     "name": "A Tout Coeur",
     "contact": "atoutcoeurassociation insta acc / \na_toutcoeur@hotmail.com",
@@ -2174,7 +2197,7 @@
     "row": 72,
     "region": "Mount Lebanon",
     "district": "Kesrouan",
-    "nameAr": "جماعة مريم ومرثا (نساء معنفات)",
+    "nameAr": "جماعة مريم ومرثا",
     "addressAr": "بلونة",
     "name": "Maryam and Martha Association/ The Community of Maryam & Martha",
     "contact": "03 553121",

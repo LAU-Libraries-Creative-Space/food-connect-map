@@ -243,3 +243,34 @@ footer button { min-height: 44px; }
   flex-wrap: wrap;
   gap: 4px 12px;
 }
+
+[dir="rtl"] :is(.ngo-card, .detail-panel, .modal, .directory-notice) {
+  line-height: 1.7;
+  letter-spacing: normal;
+}
+[dir="rtl"] :is(.detail-section h4, .map-title, .atlas-journey > span, .brand-initiative) {
+  letter-spacing: normal;
+}
+[dir="rtl"] .map-coordinates { direction: rtl; }
+[dir="rtl"] .directory-notice p { line-height: 1.85; }
+.contact-buttons a, .detail-actions a, .detail-actions button { min-height: 44px; }
+@media (max-width: 760px) {
+  .search-box input, .select-wrap select, .results-heading select { font-size: 16px; }
+  .search-box input { min-height: 44px; }
+  .detail-panel { overscroll-behavior-y: contain; }
+  .detail-panel .detail-top {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: #fffef8;
+  }
+  .detail-top button { min-width: 44px; min-height: 44px; }
+  .modal-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .modal { overscroll-behavior-y: contain; padding-block-start: 66px; }
+  .modal-close { top: 10px; }
+}
+
+.site-header nav button {
+  min-width: 44px;
+  justify-content: center;
+}

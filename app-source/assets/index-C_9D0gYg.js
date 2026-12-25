@@ -10465,10 +10465,22 @@ function dt() {
     [se, pe] = (0, b.useState)(``),
     [_e, be] = (0, b.useState)(``),
     [D, O] = (0, b.useState)(!1),
-    [A, Ae] = (0, b.useState)(`map`),
+    [phoneLayout, setPhoneLayout] = (0, b.useState)(() => window.matchMedia('(max-width: 760px)').matches),
+    [A, Ae] = (0, b.useState)(() => window.matchMedia('(max-width: 760px)').matches ? `list` : `map`),
     [je, Ne] = (0, b.useState)(0),
     Pe = (0, b.useRef)(),
     locationRequest = (0, b.useRef)(null);
+  (0, b.useEffect)(() => {
+    const media = window.matchMedia('(max-width: 760px)');
+    const resize = event => setPhoneLayout(event.matches);
+    if (media.addEventListener) {
+      media.addEventListener('change', resize);
+      return () => media.removeEventListener('change', resize);
+    }
+    media.addListener(resize);
+    return () => media.removeListener(resize);
+  }, []);
+  const showMap = !phoneLayout || A === 'map';
   (0, b.useEffect)(() => {
     if (v !== `nearby`) {
       locationRequest.current?.abort();
@@ -10498,7 +10510,7 @@ function dt() {
   let nt = e => pe(e),
     rt = e => d(t => t.includes(e) ? t.filter(t => t !== e) : [...t, e]),
     it = (0, b.useMemo)(() => {
-      let t = e.filter(e => (o === `all` || e.region === o) && (!f || u.includes(e.id)) && (!i || Oe([e.name, e.nameAr, e.district, e.region, translator('ar')(e.region), e.locationLabel, e.locationAr, e.addressAr].join(` `)).includes(Oe(i))));
+      let t = e.filter(e => (o === `all` || e.region === o) && (!f || u.includes(e.id)) && (!i || Oe([e.name, e.nameAr, e.district, e.region, translator('ar')(e.region), e.locationLabel, e.locationAr, e.addressAr, e.updatedAddress, e.updatedAddressAr].join(` `)).includes(Oe(i))));
       return t = t.map(e => ({
         ...e,
         distance: x ? ke(x.coords, [e.lng, e.lat]) : null
@@ -10544,7 +10556,7 @@ function dt() {
       findCurrentLocation({signal: controller.signal}).then(position => {
         if (controller.signal.aborted) return;
         S({label: `Your location`, coords: [position.coords.longitude, position.coords.latitude]}),
-        ne(`all`), ae(`nearby`), Ae(`map`), y(null),
+        ne(`all`), ae(`nearby`), Ae(phoneLayout ? 'list' : 'map'), y(null),
         nt(`Showing straight-line distances from your location`), bt();
       }).catch(error => {
         if (error?.name !== `AbortError` && !controller.signal.aborted) be(locationErrorMessage(error));
@@ -10559,7 +10571,7 @@ function dt() {
     }])).values()].sort((e, t) => e.label.localeCompare(t.label)), [e]),
     bt = () => {
       Pe.current?.scrollIntoView({
-        behavior: `smooth`,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
         block: `start`
       });
     };
@@ -10581,6 +10593,7 @@ function dt() {
         children: [(0, j.jsx)(`a`, {
           className: `active`,
           href: `#explore`,
+          onClick: () => Ae(`map`),
           children: tr(`Explore the map`)
         }), (0, j.jsx)(`a`, {
           href: `#how-it-works`,
@@ -10611,7 +10624,7 @@ function dt() {
           "aria-label": tr("Saved NGOs"),
           "aria-pressed": f,
           onClick: () => {
-            p(!f), bt();
+            p(!f), Ae(`list`), ot(), bt();
           },
           children: [(0, j.jsx)(ce, {
             size: 17,
@@ -10641,7 +10654,7 @@ function dt() {
             children: tr(`Find an NGO near you that accepts food donations.`)
           }), (0, j.jsxs)(`button`, {
             className: `mobile-donate text-link`,
-            onClick: bt,
+            onClick: () => { Ae(`list`); bt(); },
             children: [tr("Find an NGO "), (0, j.jsx)(C, {
               size: 14
             })]
@@ -10652,7 +10665,7 @@ function dt() {
         'aria-labelledby': 'directory-notice-title',
         children: [(0, j.jsx)('h2', {
           id: 'directory-notice-title',
-          children: 'Important Notice'
+          children: tr("Important Notice")
         }), (0, j.jsx)('p', {
           children: tr("This platform is an initiative by the Department of Nutrition and Food Science at LAU. It is designed to facilitate connections between food donors and NGOs, promote responsible food donation practices, and support community engagement.")
         }), (0, j.jsx)('p', {
@@ -10661,7 +10674,7 @@ function dt() {
           children: tr("Given the facilitative nature of the platform, LAU shall not be held liable for donation-related activities or their outcomes, or for inaccuracies or changes in information supplied by listed NGOs.")
         }), (0, j.jsx)('a', {
           href: termsUrl(language),
-          children: 'Terms'
+          children: tr("Terms")
         })]
       }), (0, j.jsxs)(`section`, {
         id: `explore`,
@@ -10861,7 +10874,7 @@ function dt() {
                 })]
               }), (0, j.jsx)(`button`, {
                 className: `heart-button ${u.includes(e.id) ? `is-saved` : ``}`,
-                "aria-label": tr(u.includes(e.id) ? tr("Unsave {name}") : tr("Save {name}"), {name: ngoName(e, language)}),
+                "aria-label": tr(u.includes(e.id) ? "Unsave {name}" : "Save {name}", {name: ngoName(e, language)}),
                 onClick: () => rt(e.id),
                 children: (0, j.jsx)(ce, {
                   size: 15,
@@ -10901,7 +10914,7 @@ function dt() {
                 }), tr(` 3D atlas`)]
               })]
             })]
-          }), g === `map` ? (0, j.jsx)(b.Suspense, {
+          }), showMap && (g === `map` ? (0, j.jsx)(b.Suspense, {
             fallback: (0, j.jsxs)(`div`, {
               className: `atlas-loading`,
               children: [(0, j.jsx)(de, {
@@ -10918,7 +10931,10 @@ function dt() {
               region: o,
               origin: x,
               resetKey: je,
-              onError: nt
+              onError: (message, unavailable) => {
+                if (unavailable && phoneLayout) Ae('list');
+                nt(message);
+              }
             })
           }) : (0, j.jsx)(b.Suspense, {
             fallback: (0, j.jsxs)(`div`, {
@@ -10940,10 +10956,10 @@ function dt() {
                 _(`map`), nt(tr(`3D is unavailable on this device. The map is ready to explore.`));
               }
             })
-          }), (0, j.jsxs)(`div`, {
+          })), (0, j.jsxs)(`div`, {
             className: `map-coordinates`,
             children: [(0, j.jsx)(`span`, {
-              children: `33°53′ N \xA035°30′ E`
+              children: language === "ar" ? tr("33°53′ N 35°30′ E") : `33°53′ N \xA035°30′ E`
             })]
           }), (0, j.jsxs)(`button`, {
             className: `reset-map`,
@@ -10995,14 +11011,14 @@ function dt() {
         })]
       }), (0, j.jsxs)('section', {
         className: 'listing-contact',
-        'aria-label': 'NGO listing requests',
+        'aria-label': tr('NGO listing requests'),
         children: [(0, j.jsxs)('div', {
           children: [(0, j.jsx)('h2', {
-            children: 'Would your NGO like to be listed?'
+            children: tr("Would your NGO like to be listed?")
           }), (0, j.jsx)('a', {
             className: 'source-link',
             href: termsUrl(language, "#listing-requests"),
-            children: 'See listing requests in the Terms'
+            children: tr("See listing requests in the Terms")
           })]
         }), (0, j.jsx)('a', {
           href: 'mailto:nfs@lau.edu.lb?subject=NGO%20listing%20request',
@@ -11034,7 +11050,7 @@ function dt() {
         }), (0, j.jsx)('a', {
           className: 'terms-link',
           href: termsUrl(language),
-          children: 'Terms'
+          children: tr("Terms")
         })]
       })]
     }), se && (0, j.jsxs)(`div`, {
@@ -11064,6 +11080,7 @@ function dt() {
           className: `primary`,
           onClick: () => {
             y(null);
+            Ae(`list`);
             requestAnimationFrame(bt);
           },
           children: [tr("Find an NGO near you"), (0, j.jsx)(ee, {
@@ -11119,7 +11136,7 @@ function dt() {
             defaultValue: ``,
             onChange: e => {
               let t = yt[Number(e.target.value)];
-              locationRequest.current?.abort(), S(t), ne(`all`), ae(`nearby`), Ae(`map`), y(null), be(``), bt();
+              locationRequest.current?.abort(), S(t), ne(`all`), ae(`nearby`), Ae(phoneLayout ? 'list' : 'map'), y(null), be(``), bt();
             },
             children: [(0, j.jsx)(`option`, {
               value: ``,
@@ -11149,6 +11166,10 @@ function ft({
 }) {
   let u = Ae(e),
     d = e.contact?.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0];
+  const updatedAddress = language === 'ar' ? e.updatedAddressAr || e.updatedAddress : e.updatedAddress;
+  const primaryLocation = ngoLocation(e, language);
+  const candidateAddress = updatedAddress || (language === 'en' || e.locationAr ? e.addressAr : '');
+  const extraAddress = candidateAddress === primaryLocation ? '' : candidateAddress;
   return (0, j.jsxs)(`section`, {
     className: `detail-panel`,
     "aria-label": tr(`NGO details`),
@@ -11177,11 +11198,11 @@ function ft({
       })]
     }), (0, j.jsx)(`h2`, {
       children: ngoName(e, language)
-    }), e.nameAr && e.nameAr !== e.name && (0, j.jsx)(`p`, {
+    }), language === 'en' && e.nameAr && e.nameAr !== e.name && (0, j.jsx)(`p`, {
       className: `arabic-name`,
-      lang: language === 'ar' ? 'en' : 'ar',
+      lang: 'ar',
       dir: 'auto',
-      children: language === 'ar' ? e.name : e.nameAr
+      children: e.nameAr
     }), (0, j.jsx)(DonationReception, {
       tr
     }), (0, j.jsxs)(`div`, {
@@ -11193,10 +11214,10 @@ function ft({
         children: [(0, j.jsx)(me, {
           size: 16
         }), (0, j.jsxs)(`span`, {
-          children: [ngoLocation(e, language), (language === 'en' ? e.updatedAddress || e.addressAr : e.updatedAddress) && (0, j.jsxs)(`small`, {
-            children: [e.updatedAddress ? tr("Updated address: ") : tr("Sheet address: "), (0, j.jsx)(`bdi`, {
+          children: [primaryLocation, extraAddress && (0, j.jsxs)(`small`, {
+            children: [updatedAddress ? tr("Updated address: ") : tr("Sheet address: "), (0, j.jsx)(`bdi`, {
               dir: 'auto',
-              children: e.updatedAddress || e.addressAr
+              children: extraAddress
             })]
           })]
         })]
@@ -11223,7 +11244,7 @@ function ft({
       }), e.locationOptions?.length > 1 && (0, j.jsxs)('div', {
         className: 'alternate-locations',
         children: [(0, j.jsx)('h4', {
-          children: 'Supplied locations'
+          children: tr("Supplied locations")
         }), ...e.locationOptions.map((place, index) => (0, j.jsx)('a', {
           href: place.url,
           target: '_blank',
@@ -11253,7 +11274,7 @@ function ft({
           })]
         })]
       }), !u.length && !d && (0, j.jsx)(`p`, {
-        children: e.contact
+        children: tr(e.contact)
       }), Ze(e) && (0, j.jsxs)(`a`, {
         className: `whatsapp-link`,
         href: `https://wa.me/${Ze(e)}`,
