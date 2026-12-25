@@ -2,20 +2,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { translator, ngoName } from '../app-source/assets/foodconnect-language.js';
 
 // Exercise the shipped component's output and actual selection handlers, without
 // substituting a duplicate implementation of the cluster chooser.
 const source = fs.readFileSync(new URL('../app-source/assets/Atlas-DHQNhZ1H.js', import.meta.url), 'utf8');
 const component = source.slice(source.indexOf('function iu({'), source.lastIndexOf('export {'));
-function fixture(items) {
+function fixture(items, language) {
   const selected = [], states = [], values = [true, false, 'day', items, null]; let index = 0;
   const runtime = {jsx: (type, props) => ({type, props}), jsxs: (type, props) => ({type, props})};
-  const context = {_: {useRef: () => ({current: null}), useEffect() {}, useState: () => {
+  const context = {translator, ngoName, _: {useRef: () => ({current: null}), useEffect() {}, useState: () => {
     const stateIndex = index++; return [values[stateIndex], value => states.push([stateIndex, value])];
   }}, $: runtime};
   for (const name of ['a', 'o', 'u', 'm', 'p', 'h', 'g', 'd', 's', 'n', 'f', 'i']) context[name] = () => null;
   const render = vm.runInNewContext(`(${component})`, context);
-  const tree = render({items: items || [], selected: null, onSelect: item => selected.push(item)});
+  const tree = render({language, items: items || [], selected: null, onSelect: item => selected.push(item)});
   function find(node, predicate) {
     if (!node) return null;
     if (Array.isArray(node)) { for (const child of node) { const match = find(child, predicate); if (match) return match; } return null; }
@@ -50,4 +51,12 @@ test('Large clusters retain all choices for the scrollable phone list', () => {
   const choices = f.find(node => node.props?.className === 'atlas-cluster-list').props.children;
   assert.equal(choices.length, 59);
   choices.at(-1).props.onClick(); assert.equal(f.selected[0], items.at(-1));
+});
+
+test('The Arabic cluster chooser announces its results and shows Arabic organization names', () => {
+  const f = fixture([{id: 1, name: 'Foundation A', nameAr: 'الجمعية الأولى'}], 'ar');
+  const title = f.find(node => node.props?.id === 'atlas-cluster-title');
+  assert.equal(title.props.children, 'الجمعيات في هذه المنطقة (1)');
+  const list = f.find(node => node.props?.className === 'atlas-cluster-list');
+  assert.equal(list.props.children[0].props.children, 'الجمعية الأولى');
 });
