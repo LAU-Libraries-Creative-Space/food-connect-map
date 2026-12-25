@@ -10193,6 +10193,7 @@ function Ae(e) {
   }));
 }
 function je(ngo) {
+  if (ngo.mapsUrl) return ngo.mapsUrl;
   const coordinates = `${ngo.lat},${ngo.lng}`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coordinates)}`;
 }
@@ -10323,24 +10324,13 @@ function Ze(e) {
   let t = (e.contact || ``).match(/(\d{2}[ -]?\d{3}[ -]?\d{3})\s*\(whatsapp\)/i);
   return t ? `961` + t[1].replace(/\D/g, ``).replace(/^0/, ``) : null;
 }
-function DonationReception({ ngo, tr }) {
-  const { officeHours } = ngo;
+function DonationReception({ tr }) {
   return (0, j.jsxs)(`div`, {
     className: `receiving`,
     children: [(0, j.jsx)(`h3`, {
       children: tr(`Before you bring your donation`)
     }), (0, j.jsx)(`p`, {
       children: tr(`Call the NGO to confirm what food it can accept, when to bring it, and where to deliver it.`)
-    }), officeHours && (0, j.jsxs)(`div`, {
-      className: `office-hours`,
-      children: [(0, j.jsxs)(`span`, { children: [tr(`Office hours: `), tr(officeHours.text)] }), officeHours.branchNote && (0, j.jsx)(`small`, {
-        children: tr(officeHours.branchNote)
-      }), (0, j.jsxs)(`a`, {
-        href: officeHours.sourceUrl,
-        target: `_blank`,
-        rel: `noreferrer`,
-        children: [tr(`Official source · checked `), officeHours.checkedAt, ` ↗`]
-      })]
     })]
   });
 }
@@ -11193,7 +11183,6 @@ function ft({
       dir: 'auto',
       children: language === 'ar' ? e.name : e.nameAr
     }), (0, j.jsx)(DonationReception, {
-      ngo: e,
       tr
     }), (0, j.jsxs)(`div`, {
       className: `detail-section`,
@@ -11211,7 +11200,7 @@ function ft({
             })]
           })]
         })]
-      }), (0, j.jsxs)(`div`, {
+      }), !e.hidePrecisionLabel && (0, j.jsxs)(`div`, {
         className: `precision ${e.precision === `address` ? `address-verified` : ``}`,
         children: [(0, j.jsx)(E, {
           size: 13
@@ -11219,13 +11208,17 @@ function ft({
       }), e.sourceNote && (0, j.jsx)(`p`, {
         className: `location-note`,
         children: tr(e.sourceNote)
-      }), e.sourceUrl && (0, j.jsxs)(`a`, {
-        href: e.coordinateSourceUrl || e.sourceUrl,
-        target: `_blank`,
-        rel: `noreferrer`,
-        className: `source-link`,
-        children: [tr(`Location source `), (0, j.jsx)(se, {
-          size: 11
+      }), (e.coordinateSourceUrl || e.sourceUrl || e.confirmLocation) && (0, j.jsxs)(`div`, {
+        className: `location-source-row`,
+        children: [(e.coordinateSourceUrl || e.sourceUrl) && (0, j.jsxs)(`a`, {
+          href: e.coordinateSourceUrl || e.sourceUrl,
+          target: `_blank`,
+          rel: `noreferrer`,
+          className: `source-link`,
+          children: [tr(`Location source `), (0, j.jsx)(se, {size: 11})]
+        }), e.confirmLocation && (0, j.jsx)(`span`, {
+          className: `location-note`,
+          children: tr(`Call to confirm location`)
         })]
       }), e.locationOptions?.length > 1 && (0, j.jsxs)('div', {
         className: 'alternate-locations',

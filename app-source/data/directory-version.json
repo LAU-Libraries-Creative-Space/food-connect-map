@@ -16,7 +16,6 @@
     26,
     27,
     31,
-    33,
     34,
     43,
     48,
@@ -34,7 +33,6 @@
     75,
     76,
     77,
-    80,
     81,
     83,
     84,
@@ -58,11 +56,10 @@
     133,
     134,
     136,
-    139,
     141,
     142
   ],
-  "activeCount": 59,
-  "addressPins": 47,
-  "approximatePins": 12
+  "activeCount": 56,
+  "addressPins": 37,
+  "approximatePins": 19
 }

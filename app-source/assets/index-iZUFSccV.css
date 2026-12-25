@@ -83,16 +83,12 @@
   color: #294637;
   font: 700 16px/1.4 "DM Sans", sans-serif;
 }
-.detail-panel .receiving p,
-.detail-panel .office-hours,
-.detail-panel .office-hours a {
+.detail-panel .receiving p {
   margin-top: 0;
   color: #365340;
   font-size: 15px;
   line-height: 1.6;
 }
-.detail-panel .office-hours { margin-top: 12px; }
-.detail-panel .office-hours small { display: block; font-size: 14px; }
 .detail-panel .lau-disclaimer {
   margin: 18px 0 0;
   padding-top: 12px;
@@ -239,4 +235,11 @@ footer button { min-height: 44px; }
   .site-header .brand > svg { display: none; }
   .header-actions { gap: 1px; }
   .language-toggle { min-width: 54px; padding-inline: 5px; }
+}
+
+.location-source-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
 }

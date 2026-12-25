@@ -9,4 +9,4 @@ if(data.length!==version.activeCount||new Set(data.map(n=>n.id)).size!==version.
 const main=await fs.readFile(path.join(source,'assets/index-C_9D0gYg.js'),'utf8');
 for(const removed of ['Fridge availability','Record completed donation','Prepare my donation','Download directory','laura-completed-donations-v1'])if(main.includes(removed))throw Error('Removed feature remains: '+removed);
 await fs.cp(source,destination,{recursive:true});
-console.log('Built v1.4: 59 active NGOs, visitor counter, no fridge/planner/recording/download controls.');
+console.log(`Built v${version.version}: ${data.length} active NGOs.`);
